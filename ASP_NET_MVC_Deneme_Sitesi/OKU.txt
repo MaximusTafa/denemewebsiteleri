@@ -1,0 +1,6 @@
+1. ZIP dosyasini tamamen cikartin.
+2. .NET 10 SDK kurulu Windows bilgisayarda YAYINLA.bat dosyasina cift tiklayin.
+3. Ayni klasorde olusan MonsterASP-Yukle.zip dosyasini hosting paneline yukleyin.
+4. Files > Upload file > Unzip, hedef /wwwroot.
+Yerel deneme: terminalde dotnet run komutunu calistirin ve terminaldeki localhost adresini acin.
+SQL gerekmez. Ornek kayitlar kod icindedir. Kaynak ZIP dogrudan hosting icin degildir.
