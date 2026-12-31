@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="tr" data-tema="koyu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Playstation 2 | PS ARCHIVE</title>
+  <meta name="description" content="PlayStation 2 Fat ve PlayStation 2 Slim (ince kasa) çıkış bilgileri, temel donanımı ve kronik sorunlar rehberi.">
+  <script>
+    (function () {
+      const tema = sessionStorage.getItem("psArchiveTema");
+      if (tema === "acik" || tema === "koyu") {
+        document.documentElement.dataset.tema = tema;
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="css/playstation-2.css">
+  <script src="js/playstation-2.js" defer></script>
+  <script src="../script.js" defer></script>
+</head>
+<body id="top">
+
+  <header class="ust-bar">
+    <div class="kapsayici ust-icerik">
+      <a href="../index.html" class="marka-logo">PS ARCHIVE</a>
+
+      <nav class="ana-nav" aria-label="Ana menü">
+        <!-- Konsollar -->
+        <div class="acilir-kutu">
+          <button type="button" class="nav-link acilir-tetik" aria-expanded="false" aria-controls="ps2-liste-konsollar">
+            Konsollar
+          </button>
+          <ul class="acilir-liste" id="ps2-liste-konsollar" role="menu">
+            <li><a href="../playstation-1/playstation-1.html">Playstation 1</a></li>
+            <li><a href="./playstation-2.html" class="aktif-oge" aria-current="page">Playstation 2</a></li>
+            <li><a href="../index.html#kasa-arama-alani">Playstation 3</a></li>
+            <li><a href="../index.html#kasa-arama-alani">Playstation 4</a></li>
+            <li><a href="../index.html#kasa-arama-alani">Playstation 5</a></li>
+          </ul>
+        </div>
+
+        <!-- El Konsolları -->
+        <div class="acilir-kutu">
+          <button type="button" class="nav-link acilir-tetik" aria-expanded="false" aria-controls="ps2-liste-el">
+            El Konsolları
+          </button>
+          <ul class="acilir-liste" id="ps2-liste-el" role="menu">
+            <li><a href="../index.html#kasa-arama-alani">PS Vita</a></li>
+            <li><a href="../index.html#kasa-arama-alani">PSP</a></li>
+            <li><a href="../index.html#kasa-arama-alani">Playstation Portable</a></li>
+          </ul>
+        </div>
+
+        <!-- Aksesuarlar -->
+        <div class="acilir-kutu">
+          <button type="button" class="nav-link acilir-tetik" aria-expanded="false" aria-controls="ps2-liste-aksesuar">
+            Aksesuarlar
+          </button>
+          <ul class="acilir-liste" id="ps2-liste-aksesuar" role="menu">
+            <li><a href="../index.html#kasa-arama-alani">Playstation Kontrolcüleri</a></li>
+            <li><a href="../index.html#kasa-arama-alani">PS VR</a></li>
+            <li><a href="../index.html#kasa-arama-alani">Ses</a></li>
+          </ul>
+        </div>
+      </nav>
+
+      <div class="ust-sag">
+        <a href="../teknik-destek.html" class="teknik-destek-link">TEKNİK DESTEK</a>
+        <button type="button" class="tema-toggle" id="tema-toggle" aria-label="Açık temaya geç" aria-pressed="false">
+          <span class="tema-toggle-ikon" id="tema-toggle-ikon" aria-hidden="true">☀</span>
+          <span class="tema-toggle-yazi" id="tema-toggle-yazi">Açık tema</span>
+        </button>
+        <button type="button" class="mobil-menu-btn" id="mobil-menu-btn" aria-expanded="false" aria-label="Menüyü aç">
+          Menü
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- =================================================================
+         2. ÜST BÖLÜM: PLAYSTATION 2 & PLAYSTATION 2 ( SLIM ) — #012060
+         Sol tarafta Fat + Slim konsol görselleri, sağ tarafta başlıklar
+         ve çıkış/donanım maddeleri yer alır.
+         ================================================================= -->
+    <section class="ps2-ust-bolum" aria-labelledby="ps2-baslik">
+      <div class="kapsayici ps2-ust-izgara">
+        <!-- Sol sütun: PS2 Fat (üst-arka) + PS2 Slim (alt-ön) görselleri -->
+        <div class="ps2-gorsel-sahne">
+          <div class="konsol-gorsel-kutu ps2-gorsel-fat">
+            <img
+              src="ps2-fat.png"
+              alt="PlayStation 2 Fat kalın kasa ve DualShock 2 kontrolcü"
+              class="konsol-gorsel"
+            >
+            <div class="gorsel-yer-tutucu" aria-hidden="true">
+              <span>PS2 Fat görselini ekle:</span>
+              <code>ps2-fat.png</code>
+            </div>
+          </div>
+
+          <div class="konsol-gorsel-kutu ps2-gorsel-slim">
+            <img
+              src="ps2-slim.png"
+              alt="PlayStation 2 Slim ince kasa ve DualShock 2 kontrolcü"
+              class="konsol-gorsel"
+            >
+          </div>
+        </div>
+
+        <!-- Sağ sütun: Playstation 2 & Playstation 2 ( SLIM ) bilgileri -->
+        <div class="ps2-bilgi-sutun">
+          <div class="ps2-blok">
+            <h1 id="ps2-baslik" class="ps2-ana-baslik">Playstation 2</h1>
+            <p class="bolum-altbaslik">- Çıkışı ve Dönemindeki Yeri -</p>
+
+            <ul class="ozellik-listesi">
+              <li>
+                Çıkış tarihleri 4 Mart 2000’de Japonya’da, 26 Ekim 2000’de Kuzey Amerika’da
+                ve 24 Kasım 2000’de Avrupa’da satışa çıktı.
+              </li>
+              <li>
+                Temel donanım: Özel üretim Emotion Engine işlemci (~294,9 MHz), 32 MB RDRAM,
+                4 MB eDRAM’li Graphics Synthesizer grafik işlemci ve DVD-ROM sürücüsüyle geldi.
+                Ayrıca kasa içinde gerçek bir PS1 işlemcisi (I/O işlemcisi olarak) bulunduğu
+                için PS1 oyunlarını doğrudan donanımsal olarak çalıştırabiliyordu.
+              </li>
+            </ul>
+          </div>
+
+          <div class="ps2-blok ps2-slim-blok">
+            <h2 class="ps2-ana-baslik ps2-slim-baslik">Playstation 2 ( SLIM )</h2>
+            <p class="bolum-altbaslik slim-altbaslik">
+              - PlayStation 2 Slim (İnce Kasa) -<br>
+              Çıkışı ve Revizyonları
+            </p>
+
+            <ul class="ozellik-listesi">
+              <li>
+                Çıkış ve fiyatı: 2004 sonbaharında satışa çıktı. O dönemde konsol satışları
+                zaten zirvedeyken Sony hacmi ve maliyeti dramatik biçimde düşürerek ikinci
+                büyük patlamayı yaptı (PS2’nin genel üretimi 2012 sonu / Ocak 2013’e kadar sürdü).
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         3. AÇIK RENKLİ ARA ŞERİT (#eef3f9 — Ana sayfa ve PS1 ile aynı ton)
+         ================================================================= -->
+    <section class="ara-bosluk" aria-hidden="true"></section>
+
+    <!-- =================================================================
+         4. ALT BÖLÜM: FAT & SLIM KRONİK SORUNLARI — #0b1c3a
+         Görseldeki gibi iki ayrı sütun ve geniş orta boşlukla dizilmiştir.
+         ================================================================= -->
+    <section class="kronik-bolumu" aria-label="PlayStation 2 kronik sorunları">
+      <div class="kapsayici kronik-izgara">
+        <!-- Sol sütun: Fat Kasanın Kronik Sorunları -->
+        <div class="kronik-sutun">
+          <h2 class="kronik-baslik">Fat Kasanın Kronik Sorunları</h2>
+
+          <ul class="kronik-listesi">
+            <li>
+              <strong>Optik okuyucu ve "Disc Read Error":</strong> PS2 Fat’in en meşhur derdidir;
+              özellikle erken SCPH-3000x serilerinde çok sık görülür. Lazer diyodu yorulur, kızak
+              yağı kuruyup toz toplar ya da yükseklik/eğim ayarını tutan beyaz plastik dişli
+              kaydığında konsol özellikle mavi tabanlı CD’leri ve çift katmanlı DVD’leri okuyamaz.
+            </li>
+            <li>
+              <strong>Mechacon çökmesi ve lazer bobini yanması (özellikle SCPH-5000x):</strong>
+              v9/v10 olarak bilinen SCPH-5000x serisinde lazer sürücü çipi aşırı ısınıp odak/takip
+              bobinlerini yakabilir. Çoğunlukla çizik/kalitesiz kopya diskler veya kötü işçilikli
+              modchipler tetikler; toplulukta "Romeo Mod" denen voltaj düşürme işlemiyle önlenir.
+            </li>
+            <li>
+              <strong>Yüksek fan sesi ve iç tozlanma:</strong> İlk 3000x ve özellikle 3900x
+              kasaların fanları oldukça gürültülüdür ve yıllar içinde soğutucu blok tozla tıkanıp
+              cihazı gereğinden fazla ısıtır.
+            </li>
+            <li>
+              <strong>Motorlu tepsi ve Power/Eject şerit kablosu:</strong> Açma/kapatma ve tepsi
+              tuşlarının ince şerit kablosu (ribbon) söküp takarken kolay kırılır ya da kıvrılır;
+              plastik tepsi dişlileri aşınınca disk kapağı yarıda takılır veya sürter.
+            </li>
+            <li>
+              <strong>CMOS pili bitmesi:</strong> Tarih/saati tutan saat pili tükendiğinde ayarlar
+              sıfırlanır ve açılış ekranındaki dönen mavi/beyaz ışık küreleri donuklaşır. Pil
+              anakartın derininde olduğu için değişimi kasanın neredeyse tamamen sökülmesini gerektirir.
+            </li>
+            <li>
+              <strong>Eski modchip işçiliği:</strong> Türkiye’deki ikinci el Fat cihazların çoğunda
+              2000’lerden kalma modchip bulunur; oksitlenen ince teller, eriyen bantlar veya kopan
+              ayaklar siyah ekran ve disk okumama şikayetlerinin en yaygın kaynağıdır.
+            </li>
+          </ul>
+        </div>
+
+        <!-- Sağ sütun: Slim Kasanın Kronik Sorunları -->
+        <div class="kronik-sutun">
+          <h2 class="kronik-baslik">Slim Kasanın Kronik Sorunları</h2>
+
+          <ul class="kronik-listesi">
+            <li>
+              <strong>Lazer şerit kablosunun (flex) diskleri çizmesi:</strong> Slim’in açık ara en
+              ünlü kronik hatasıdır; özellikle SCPH-7000x, 7500x ve 7700x serilerinde görülür. Disk
+              okuyucunun altındaki turuncu esnek şerit kablo zamanla yapışkanını bırakıp yukarı doğru
+              kemer yapar ve dönen diskin üzerine dairesel, derin bir çizik kazır.
+            </li>
+            <li>
+              <strong>Çift kapak sensörü (lid switch) arızası:</strong> Üst kapağın kapandığını
+              algılayan iki adet minik anahtar (biri ön tarafta, biri arka menteşe tarafında) bulunur.
+              Biri kırılırsa, basılı kalmayı bırakırsa ya da kapak tırnağı aşınırsa konsol kapağı açık
+              sanıp diski hiç döndürmez.
+            </li>
+            <li>
+              <strong>Harici adaptör ve DC soketi arızaları (7000x–7900x):</strong>
+              <ul class="alt-kronik-listesi">
+                <li>
+                  2004’te üretilen ilk parti SCPH-7000x 8.5V adaptörlerde aşırı ısınma riski
+                  nedeniyle Sony 2005’te dünya çapında geri çağırma yapmıştı.
+                </li>
+                <li>
+                  İnce sarı uçlu DC güç girişinin lehimleri zamanla çatlayıp temassızlık yapar.
+                </li>
+              </ul>
+            </li>
+            <li>
+              <strong>Mechacon / lazer bobini yanması (sadece SCPH-7000x):</strong> v12 anakartlı
+              ilk Slim de 5000x Fat gibi lazer bobini yakma riski taşır; 7500x ve sonrasında bu risk
+              ortadan kalkmıştır.
+            </li>
+            <li>
+              <strong>Zayıf lazer ömrü ve ince fan gürültüsü:</strong> Slim’in lazer gözleri Fat
+              kasalara göre daha çabuk yorulma eğilimindedir. Dar kasa içindeki küçük fan da
+              tozlandığında tiz bir ses çıkarır ve termal pedler zamanla kurur.
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="alt-footer">
+    <div class="kapsayici footer-izgara">
+      <div class="footer-marka">
+        <h3>PS ARCHIVE</h3>
+        <p>
+          © 2026 PS ARCHIVE — Sony veya PlayStation ile resmi bir bağı yoktur.
+          Tüm marka ve ürün adları ilgili hak sahiplerine aittir. Bu site eğitim
+          amaçlı hazırlanmış bilgilendirme projesidir.
+        </p>
+      </div>
+
+      <div class="footer-sutun">
+        <span class="footer-baslik">ANASAYFA</span>
+        <ul class="footer-link-listesi">
+          <li class="acilir-kutu footer-acilir">
+            <button type="button" class="footer-link acilir-tetik" aria-expanded="false" aria-controls="ps2-alt-liste-konsollar">
+              Konsollar
+            </button>
+            <ul class="acilir-liste yukari-acilir" id="ps2-alt-liste-konsollar" role="menu">
+              <li><a href="../playstation-1/playstation-1.html">Playstation 1</a></li>
+              <li><a href="./playstation-2.html" class="aktif-oge" aria-current="page">Playstation 2</a></li>
+              <li><a href="../index.html#kasa-arama-alani">Playstation 3</a></li>
+              <li><a href="../index.html#kasa-arama-alani">Playstation 4</a></li>
+              <li><a href="../index.html#kasa-arama-alani">Playstation 5</a></li>
+            </ul>
+          </li>
+
+          <li class="acilir-kutu footer-acilir">
+            <button type="button" class="footer-link acilir-tetik" aria-expanded="false" aria-controls="ps2-alt-liste-el">
+              El Konsolları
+            </button>
+            <ul class="acilir-liste yukari-acilir" id="ps2-alt-liste-el" role="menu">
+              <li><a href="../index.html#kasa-arama-alani">PS Vita</a></li>
+              <li><a href="../index.html#kasa-arama-alani">PSP</a></li>
+              <li><a href="../index.html#kasa-arama-alani">Playstation Portable</a></li>
+            </ul>
+          </li>
+
+          <li class="acilir-kutu footer-acilir">
+            <button type="button" class="footer-link acilir-tetik" aria-expanded="false" aria-controls="ps2-alt-liste-aksesuar">
+              Aksesuarlar
+            </button>
+            <ul class="acilir-liste yukari-acilir" id="ps2-alt-liste-aksesuar" role="menu">
+              <li><a href="../index.html#kasa-arama-alani">Playstation Kontrolcüleri</a></li>
+              <li><a href="../index.html#kasa-arama-alani">PS VR</a></li>
+              <li><a href="../index.html#kasa-arama-alani">Ses</a></li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+      <div class="footer-sutun">
+        <span class="footer-baslik">DESTEK</span>
+        <ul class="footer-link-listesi">
+          <li><a href="../index.html#destek" class="footer-link">Sorun Giderme</a></li>
+        </ul>
+      </div>
+      <div class="footer-sutun">
+        <span class="footer-baslik">SİTE</span>
+        <ul class="footer-link-listesi">
+          <li><a href="../index.html#nesiller" class="footer-link">Hakkında</a></li>
+          <li><a href="../index.html#destek" class="footer-link">İletişim</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

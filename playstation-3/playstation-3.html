@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Playstation 3 | PS ARCHIVE</title>
+  <meta name="description" content="PlayStation 3 Fat, Slim ve Super Slim donanım mimarisi, kasa revizyonları ve kronik sorunlar (YLOD, NEC/TOKIN, delid, GLOD/RSOD, CMOS) rehberi.">
+  <script>
+    (function () {
+      const tema = sessionStorage.getItem("psArchiveTema");
+      if (tema === "acik" || tema === "koyu") {
+        document.documentElement.dataset.tema = tema;
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="css/playstation-3.css">
+  <script src="js/playstation-3.js" defer></script>
+</head>
+<body id="top">
+
+  <header class="ust-bar">
+    <div class="kapsayici ust-icerik">
+      <a href="../index.html" class="marka-logo">PS ARCHIVE</a>
+
+      <nav class="ana-nav" aria-label="Ana menü">
+        <div class="acilir-kutu">
+          <button type="button" class="nav-link acilir-tetik aktif-tetik" aria-expanded="false" aria-controls="ps3-liste-konsollar">
+            Konsollar
+          </button>
+          <ul class="acilir-liste" id="ps3-liste-konsollar" role="menu">
+            <li><a href="../playstation-1/playstation-1.html">Playstation 1</a></li>
+            <li><a href="../playstation-2/playstation-2.html">Playstation 2</a></li>
+            <li><a href="playstation-3.html" class="aktif-oge" aria-current="page">Playstation 3</a></li>
+            <li><a href="../index.html#kasa-arama-alani">Playstation 4</a></li>
+            <li><a href="../index.html#kasa-arama-alani">Playstation 5</a></li>
+          </ul>
+        </div>
+        <div class="acilir-kutu">
+          <button type="button" class="nav-link acilir-tetik" aria-expanded="false" aria-controls="ps3-liste-el">
+            El Konsolları
+          </button>
+          <ul class="acilir-liste" id="ps3-liste-el" role="menu">
+            <li><a href="../index.html#kasa-arama-alani">PS Vita</a></li>
+            <li><a href="../index.html#kasa-arama-alani">PSP</a></li>
+            <li><a href="../index.html#kasa-arama-alani">Playstation Portable</a></li>
+          </ul>
+        </div>
+
+
+        <div class="acilir-kutu">
+          <button type="button" class="nav-link acilir-tetik" aria-expanded="false" aria-controls="ps3-liste-aksesuar">
+            Aksesuarlar
+          </button>
+          <ul class="acilir-liste" id="ps3-liste-aksesuar" role="menu">
+            <li><a href="../index.html#kasa-arama-alani">Playstation Kontrolcüleri</a></li>
+            <li><a href="../index.html#kasa-arama-alani">PS VR</a></li>
+            <li><a href="../index.html#kasa-arama-alani">Ses</a></li>
+          </ul>
+        </div>
+      </nav>
+
+      <div class="ust-sag">
+        <a href="../teknik-destek.html" class="teknik-destek-link">TEKNİK DESTEK</a>
+        <button type="button" class="tema-toggle" id="tema-toggle" aria-label="Açık temaya geç" aria-pressed="false">
+          <span class="tema-toggle-ikon" id="tema-toggle-ikon" aria-hidden="true">☀</span>
+          <span class="tema-toggle-yazi" id="tema-toggle-yazi">Açık tema</span>
+        </button>
+        <button type="button" class="mobil-menu-btn" id="mobil-menu-btn" aria-expanded="false" aria-label="Menüyü aç">
+          Menü
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="ps3-ust-bolum" aria-labelledby="ps3-baslik">
+      <div class="kapsayici ps3-ust-icerik">
+
+        <div class="ps3-gorsel-satir">
+          <div class="konsol-gorsel-kutu ps3-gorsel-fat">
+            <img
+              src="ps3-fat.png"
+              alt="PlayStation 3 Fat piyano siyahı kalın kasa ve Sixaxis kontrolcü"
+              class="konsol-gorsel"
+            >
+            <div class="gorsel-yer-tutucu" aria-hidden="true">
+              <span>PS3 Fat görselini ekle:</span>
+              <code>ps3-fat.png</code>
+            </div>
+          </div>
+
+          <div class="konsol-gorsel-kutu ps3-gorsel-slim">
+            <img
+              src="ps3-slim.png"
+              alt="PlayStation 3 Slim mat siyah kasa ve DualShock 3 kontrolcü"
+              class="konsol-gorsel"
+            >
+            <div class="gorsel-yer-tutucu" aria-hidden="true">
+              <span>PS3 Slim görselini ekle:</span>
+              <code>ps3-slim.png</code>
+            </div>
+          </div>
+
+          <div class="konsol-gorsel-kutu ps3-gorsel-super-slim">
+            <img
+              src="ps3-super-slim.png"
+              alt="PlayStation 3 Super Slim sürgülü kapaklı kasa ve DualShock 3 kontrolcü"
+              class="konsol-gorsel"
+            >
+            <div class="gorsel-yer-tutucu" aria-hidden="true">
+              <span>PS3 Super Slim görselini ekle:</span>
+              <code>ps3-super-slim.png</code>
+            </div>
+          </div>
+        </div>
+
+        <h1 id="ps3-baslik" class="ps3-ana-baslik">Playstation 3</h1>
+
+        <div class="ps3-metin-alani">
+          <p class="ps3-paragraf">
+            PlayStation 3, oyun dünyasının en pahalı kumarlarından ve en büyük geri dönüş hikayelerinden biri.
+            Sony bu konsolla bir yandan kendi kibrinin ve aşırı mühendisliğinin faturasını ağır ödedi, diğer yandan
+            Blu-ray format savaşını kazandı, modern hikaye odaklı oyun kültürünü kurdu ve neslin sonunda Xbox 360’ı
+            kıl payı geçmeyi başardı.
+          </p>
+
+          <p class="ps3-paragraf">
+            2006’daki ilk dev piyano siyahı kasadan 2012’deki sürgülü Super Slim’e ve DualShock 3’e kadar görsel değişim şu şekilde oldu:
+          </p>
+
+          <p class="bolum-altbaslik">- Donanım Mimarisi ve Kasa Revizyonları -</p>
+
+          <p class="ps3-paragraf">
+            PS3’ün teknik kalbinde, Sony, IBM ve Toshiba’nın ortaklaşa geliştirdiği sıra dışı Cell Broadband Engine işlemcisi
+            (1 ana PPE çekirdeği ve üretilen 8 SPE’den oyunlara açık 6 yardımcı çekirdek), NVIDIA ortaklığıyla üretilen RSX grafik çipi
+            ve dönemine göre alışılmadık şekilde bölünmüş bellek yapısı (256 MB XDR sistem RAM’i + 256 MB GDDR3 video belleği) yer aldı.
+          </p>
+
+          <p class="ps3-paragraf ps3-son-paragraf">
+            Kağıt üstünde olağanüstü hesaplama gücü sunsa da bu asimetrik bellek ve karmaşık Cell mimarisi, Xbox 360’ın birleşik
+            512 MB belleğine göre geliştiricilere yıllarca kabus yaşattı. Konsol 2006 (Kasım: Japonya ve Kuzey Amerika; Mart 2007: Avrupa/PAL)
+            ile 2017 arasında üç ana kasada üretildi:
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="ara-bosluk" aria-hidden="true"></section>
+
+    <section class="kronik-bolumu" aria-labelledby="kronik-baslik-id">
+      <div class="kapsayici kronik-icerik">
+        <h2 id="kronik-baslik-id" class="kronik-altbaslik">- Kronik Sorunlar: Efsaneler ve Gerçek Sebepler -</h2>
+
+        <p class="kronik-giris">
+          PS3’te en meşhur arıza olan sarı ışık yıllarca yanlış anlaşıldı; ancak topluluğun anakarttaki SYSCON sistem kontrolcü
+          hata kayıtlarını okumaya başlamasıyla tablo çok netleşti.
+        </p>
+
+        <ul class="kronik-listesi">
+          <li>
+            <strong>YLOD (Yellow Light of Death - Sarı Işık Ölümü):</strong> Güç tuşuna basıldığında yeşil ışık yanar,
+            ardından anlık bir sarı/amber ışık ve üç bip sesiyle kırmızı ışık yanıp sönerek konsol kapanır. Bu tek bir arızanın adı
+            değil, genel kritik donanım hatası kodudur. En çok Fat serisinde (özellikle 90 nm RSX taşıyan ilk modellerde) görülür
+            ve iki ana sebebi vardır:
+            <ol class="harfli-alt-liste" type="a">
+              <li>
+                <strong>90 nm RSX "Bumpgate" / İç Bağlantı Hatası:</strong> Yıllarca sorunun sadece "kurşunsuz BGA lehim çatlaması"
+                olduğu sanıldı. Oysa asıl kusurun 90 nm RSX çipinin kendi silikonu ile alt taşıyıcısı arasındaki mikro lehimlerde ve
+                koruyucu dolgu malzemesinde (underfill) ısınma-soğuma döngüsüyle oluşan yorulma olduğu anlaşıldı. Sıcak hava tabancasıyla
+                ısıtmak (reflow) veya fırınlamak yalnızca geçici rahatlama sağlar. Kalıcı çözüm, profesyonel olarak anakarta daha serin
+                65 nm veya 40 nm RSX takılmasıdır (toplulukta "Frankenstein PS3" modu olarak bilinir).
+              </li>
+              <li>
+                <strong>NEC/TOKIN Proadlizer Kapasitörler:</strong> Fat ve ilk CECH-2000 Slim kasalarda işlemci/GPU çevresindeki bu büyük
+                filtre kapasitörleri yıllar içinde yaşlanıp yük altında voltaj dalgalanması yaratır. Bazı YLOD vakalarında arıza çipte
+                değil doğrudan bu kapasitörlerde çıkar ve yerlerine tantalum kapasitör takıldığında cihaz kurtulur. CECH-2100 ve sonrasında
+                Sony bu kapasitörleri zaten bıraktı.
+              </li>
+            </ol>
+          </li>
+
+          <li>
+            <strong>Kuruyan Termal Macun ve "Delid" İhtiyacı:</strong> Yıllar geçtikçe yalnızca soğutucu blokla metal kapak (IHS)
+            arasındaki değil, Cell ve RSX çipinin doğrudan üzerindeki (IHS altındaki) fabrika macunu da taşlaşır. Cihaz fanı son devire
+            kaldırıp jet motoru gibi bağırmaya ve aşırı ısınma uyarısı verip kapanmaya başlar. Dış macunu değiştirmek yetmediğinde uzman
+            işi delid (metal kapağı söküp altındaki macunu yenileme) gerekir; son derece risklidir ve tek bir çizik anakartı kullanılmaz
+            hale getirebilir.
+          </li>
+
+          <li>
+            <strong>Blu-ray Lazeri ve Disk Mekanizması:</strong> İlk Fat kasalardaki tek lensli KEM-400AAA okuyucu gözleri çabuk zayıflar;
+            sonraki çift gözlü okuyucular daha dayanıklıdır. Motorlu (slot-loading) disk çekme/atma mekanizmasında plastik dişli kayması
+            veya disk yutma sorunları görülebilir. Super Slim’de ise sürgülü mekanik kapağın sensörü zamanla gevşediğinde veya kirlendiğinde
+            konsol kapağı kapalı algılamaz ve diski okumayı durdurur.
+          </li>
+
+          <li>
+            <strong>Wi-Fi / Bluetooth Modülü ve Güncelleme Döngüsü (Slim ve Super Slim):</strong> Çok kritik ama az bilinen bir kroniktir.
+            Özellikle CECH-2500 / 3000 Slim ve Super Slim kasalarda dahili kablosuz modül veya onu besleyen voltaj regülatörü bozulduğunda
+            sadece Bluetooth ve Wi-Fi kopmaz; cihaz sistem güncellemesi sırasında doğrulamayı geçemediği için hata kodunda (update loop)
+            kilitlenebilir.
+          </li>
+
+          <li>
+            <strong>GLOD (Green Light of Death) ve RSOD (Red Screen of Death):</strong>
+            <ul class="alt-kronik-listesi">
+              <li>
+                <strong>GLOD:</strong> Yeşil ışık yanık kalır ama görüntü ve ses gelmez; çoğunlukla RSX, HDMI çipi veya anakart üzerindeki
+                bir veri yolu arızasından kaynaklanır.
+              </li>
+              <li>
+                <strong>RSOD:</strong> Özellikle bazı Slim serilerinde NOR bellek yongası veya bozuk yazılım/sistem alanı nedeniyle açılışta
+                kırmızı uyarı ekranı çıkmasıdır.
+              </li>
+            </ul>
+          </li>
+
+          <li>
+            <strong>Bitik CMOS Pili (CR2032):</strong> Zamanla pil bitince tarih/saat ayarı sıfırlanır ve kupa (Trophy) zaman damgaları bozulur.
+            Geçmişte pil bittiğinde çevrimdışı dijital oyunların lisans doğrulaması nedeniyle kilitlenebileceği ("CBOMB") korkusu doğmuştu;
+            Sony sonraki sistem güncellemeleriyle dijital oyun tarafındaki riski büyük ölçüde hafifletti ama pil değişimi hâlâ faydalıdır.
+          </li>
+
+          <li>
+            <strong>DualShock 3 / Sixaxis’in Kronikleri:</strong> Çıkışta Sony’nin Immersion Corp. ile yaşadığı titreşim patenti davası
+            yüzünden PS3 önce titreşimsiz Sixaxis kol ile satıldı (hareket sensörlüydü ama çok az oyun iyi kullandı), dava anlaşmayla kapanınca
+            DualShock 3 geldi. Zamanla bu kollarda en yaygın arıza, içteki iletken membran şeridini bastıran süngerin ezilmesiyle oluşan kendi
+            kendine tuş basması (phantom/ghost input) sorunudur. Ayrıca piyasada dıştan birebir benzeyen çok sayıda sahte kol dolaşır.
+          </li>
+
+          <li>
+            <strong>Uzun Ömür Özet Tablosu (Kısa Rehber):</strong> Günümüzde sırf sorunsuz oyun oynamak için Slim CECH-2500 / CECH-3000
+            (sağlam kasa, 40 nm RSX, NEC/TOKIN yok) ve Super Slim CECH-4300 (en serin 28 nm RSX, az güç tüketimi ama narin plastik hissi)
+            en düşük riskli modellerdir. İlk CECHA/CECHC Fat kasalar ise donanımsal PS2 uyumluluğu ve tasarımıyla koleksiyon değeri taşır
+            ama ciddi termal bakım ister.
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+  <footer class="alt-footer">
+    <div class="kapsayici footer-izgara">
+      <div class="footer-marka">
+        <h3>PS ARCHIVE</h3>
+        <p>
+          © 2026 PS ARCHIVE — Sony veya PlayStation ile resmi bir bağı yoktur.
+          Tüm marka ve ürün adları ilgili hak sahiplerine aittir. Bu site eğitim
+          amaçlı hazırlanmış bilgilendirme projesidir.
+        </p>
+      </div>
+
+      <div class="footer-sutun">
+        <span class="footer-baslik">ANASAYFA</span>
+        <ul class="footer-link-listesi">
+          <li class="acilir-kutu footer-acilir">
+            <button type="button" class="footer-link acilir-tetik" aria-expanded="false" aria-controls="ps3-alt-liste-konsollar">
+              Konsollar
+            </button>
+            <ul class="acilir-liste yukari-acilir" id="ps3-alt-liste-konsollar" role="menu">
+              <li><a href="../playstation-1/playstation-1.html">Playstation 1</a></li>
+              <li><a href="../playstation-2/playstation-2.html">Playstation 2</a></li>
+              <li><a href="./playstation-3.html" class="aktif-oge" aria-current="page">Playstation 3</a></li>
+              <li><a href="../index.html#kasa-arama-alani">Playstation 4</a></li>
+              <li><a href="../index.html#kasa-arama-alani">Playstation 5</a></li>
+            </ul>
+          </li>
+
+          <li class="acilir-kutu footer-acilir">
+            <button type="button" class="footer-link acilir-tetik" aria-expanded="false" aria-controls="ps3-alt-liste-el">
+              El Konsolları
+            </button>
+            <ul class="acilir-liste yukari-acilir" id="ps3-alt-liste-el" role="menu">
+              <li><a href="../index.html#kasa-arama-alani">PS Vita</a></li>
+              <li><a href="../index.html#kasa-arama-alani">PSP</a></li>
+              <li><a href="../index.html#kasa-arama-alani">Playstation Portable</a></li>
+            </ul>
+          </li>
+
+          <li class="acilir-kutu footer-acilir">
+            <button type="button" class="footer-link acilir-tetik" aria-expanded="false" aria-controls="ps3-alt-liste-aksesuar">
+              Aksesuarlar
+            </button>
+            <ul class="acilir-liste yukari-acilir" id="ps3-alt-liste-aksesuar" role="menu">
+              <li><a href="../index.html#kasa-arama-alani">Playstation Kontrolcüleri</a></li>
+              <li><a href="../index.html#kasa-arama-alani">PS VR</a></li>
+              <li><a href="../index.html#kasa-arama-alani">Ses</a></li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+      <div class="footer-sutun">
+        <span class="footer-baslik">DESTEK</span>
+        <ul class="footer-link-listesi">
+          <li><a href="../index.html#destek" class="footer-link">Sorun Giderme</a></li>
+        </ul>
+      </div>
+      <div class="footer-sutun">
+        <span class="footer-baslik">SİTE</span>
+        <ul class="footer-link-listesi">
+          <li><a href="../index.html#nesiller" class="footer-link">Hakkında</a></li>
+          <li><a href="../index.html#destek" class="footer-link">İletişim</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
