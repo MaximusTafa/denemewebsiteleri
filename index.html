@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="tr" data-tema="koyu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PS ARCHIVE | Playstation Rehberi</title>
+  <meta name="description" content="Playstation kasa kodları, nesil bilgileri, el konsolları, aksesuarlar ve resmi destek bağlantılarını bir araya getiren rehber.">
+  <script>
+    (function () {
+      const tema = sessionStorage.getItem("psArchiveTema");
+      if (tema === "acik" || tema === "koyu") {
+        document.documentElement.dataset.tema = tema;
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body id="top">
+  <header class="ust-bar">
+    <div class="kapsayici ust-icerik">
+      <a href="#top" class="marka-logo" id="logo-basa-don">PS ARCHIVE</a>
+      <nav class="ana-nav" aria-label="Ana menü">
+        <div class="acilir-kutu">
+          <button type="button" class="nav-link acilir-tetik" aria-expanded="false" aria-controls="ust-liste-konsollar">
+            Konsollar
+          </button>
+          <ul class="acilir-liste" id="ust-liste-konsollar" role="menu">
+            <li><a href="playstation-1/playstation-1.html">Playstation 1</a></li>
+            <li><a href="playstation-2/playstation-2.html">Playstation 2</a></li>
+            <li><a href="playstation-3/playstation-3.html">Playstation 3</a></li>
+            <li><a href="#kasa-arama-alani" data-secim="Playstation 4">Playstation 4</a></li>
+            <li><a href="#kasa-arama-alani" data-secim="Playstation 5">Playstation 5</a></li>
+          </ul>
+        </div>
+        <div class="acilir-kutu">
+          <button type="button" class="nav-link acilir-tetik" aria-expanded="false" aria-controls="ust-liste-el">
+            El Konsolları
+          </button>
+          <ul class="acilir-liste" id="ust-liste-el" role="menu">
+            <li><a href="#kasa-arama-alani" data-secim="PS Vita">PS Vita</a></li>
+            <li><a href="#kasa-arama-alani" data-secim="PSP">PSP</a></li>
+            <li><a href="#kasa-arama-alani" data-secim="Playstation Portable">Playstation Portable</a></li>
+          </ul>
+        </div>
+        <div class="acilir-kutu">
+          <button type="button" class="nav-link acilir-tetik" aria-expanded="false" aria-controls="ust-liste-aksesuar">
+            Aksesuarlar
+          </button>
+          <ul class="acilir-liste" id="ust-liste-aksesuar" role="menu">
+            <li><a href="#kasa-arama-alani" data-secim="Playstation Kontrolcüleri">Playstation Kontrolcüleri</a></li>
+            <li><a href="#kasa-arama-alani" data-secim="PS VR">PS VR</a></li>
+            <li><a href="#kasa-arama-alani" data-secim="Ses">Ses</a></li>
+          </ul>
+        </div>
+      </nav>
+      <div class="ust-sag">
+        <a href="teknik-destek.html" class="teknik-destek-link">TEKNİK DESTEK</a>
+        <button type="button" class="tema-toggle" id="tema-toggle" aria-label="Açık temaya geç" aria-pressed="false">
+          <span class="tema-toggle-ikon" id="tema-toggle-ikon" aria-hidden="true">☀</span>
+          <span class="tema-toggle-yazi" id="tema-toggle-yazi">Açık tema</span>
+        </button>
+        <button type="button" class="mobil-menu-btn" id="mobil-menu-btn" aria-expanded="false" aria-label="Menüyü aç">
+          Menü
+        </button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="kapsayici hero-izgara">
+        <div class="hero-sol">
+          <span class="ust-etiket">PLAYSTATION REHBERİ</span>
+          <h1>Playstation<br>hakkında herşey</h1>
+          <p class="hero-aciklama">
+            Kasa kodlarından nesil kroniklerine, aralarındaki farklardan en verimlisine kadar...
+          </p>
+          <div class="hero-butonlar">
+            <button type="button" class="btn-hap btn-beyaz" id="btn-kasa-sec" aria-haspopup="dialog" aria-controls="modal-kasa-sec">Kasa kodunu seç</button>
+            <button type="button" class="btn-hap btn-mavi" id="btn-kasa-nerede">Kasa kodum nerede ?</button>
+          </div>
+        </div>
+        <aside class="arama-karti" id="kasa-arama-alani" aria-label="Kasa kodu arama paneli">
+          <span class="arama-etiket">KASA KODU ARAMA</span>
+
+          <div class="arama-giris-kapsayici">
+            <input
+              type="search"
+              id="kasa-arama"
+              class="arama-input"
+              placeholder="Kasa kodunu girin..."
+              autocomplete="off"
+              aria-autocomplete="list"
+              aria-controls="kasa-kod-onerileri"
+              aria-expanded="false"
+              aria-label="Kasa kodu ara"
+            >
+            <ul class="kasa-kod-onerileri gizli" id="kasa-kod-onerileri" aria-label="Kasa kodu önerileri"></ul>
+          </div>
+
+          <span class="sik-baslik">SON ARATILANLAR</span>
+
+          <ul class="kod-listesi" id="kod-listesi"></ul>
+
+          <p class="sonuc-yok gizli" id="arama-sonuc-yok">Eşleşen kasa kodu bulunamadı.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="ara-bosluk ara-bosluk-gow" aria-label="İçerik alanı 1"></section>
+    <section class="nesil-bolumu" id="nesiller">
+      <div class="kapsayici">
+        <h2 class="nesil-baslik">26 yılda beş nesil</h2>
+        <p class="nesil-altbaslik">Her konsolun çıkış yılı.</p>
+
+        <div class="zaman-cizelgesi">
+
+          <div class="zaman-oge">
+            <span class="zaman-yil">1994</span>
+            <div class="zaman-cizgi"><span class="zaman-nokta"></span></div>
+            <h3 class="zaman-ad">Playstation 1</h3>
+            <p class="zaman-tarih">Aralık 1994, Japonya</p>
+          </div>
+
+          <div class="zaman-oge">
+            <span class="zaman-yil">2000</span>
+            <div class="zaman-cizgi"><span class="zaman-nokta"></span></div>
+            <h3 class="zaman-ad">Playstation 2</h3>
+            <p class="zaman-tarih">4 Mart 2000, Japonya</p>
+          </div>
+
+          <div class="zaman-oge">
+            <span class="zaman-yil">2006</span>
+            <div class="zaman-cizgi"><span class="zaman-nokta"></span></div>
+            <h3 class="zaman-ad">Playstation 3</h3>
+            <p class="zaman-tarih">11 Kasım 2006, Japonya</p>
+          </div>
+
+          <div class="zaman-oge">
+            <span class="zaman-yil">2013</span>
+            <div class="zaman-cizgi"><span class="zaman-nokta"></span></div>
+            <h3 class="zaman-ad">Playstation 4</h3>
+            <p class="zaman-tarih">15 Kasım 2013, Kuzey<br>Amerika</p>
+          </div>
+
+          <div class="zaman-oge">
+            <span class="zaman-yil">2020</span>
+            <div class="zaman-cizgi"><span class="zaman-nokta"></span></div>
+            <h3 class="zaman-ad">Playstation 5</h3>
+            <p class="zaman-tarih">12 Kasım 2020, Dünya</p>
+          </div>
+        </div>
+
+        <button type="button" class="hikaye-link" id="btn-hikaye">
+          Hikayesini oku <span aria-hidden="true">&rarr;</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="ara-bosluk ara-bosluk-playstation" aria-label="İçerik alanı 2"></section>
+    <section class="destek-bolumu" id="destek">
+      <div class="destek-dekor" aria-hidden="true">
+        <svg viewBox="0 0 360 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="180,22 252,148 108,148" fill="#17387a" opacity="0.55"/>
+          <polygon points="278,86 346,204 210,204" fill="#12316f" opacity="0.45"/>
+          <rect x="206" y="168" width="96" height="96" transform="rotate(24 254 216)" fill="#153573" opacity="0.48"/>
+          <circle cx="152" cy="240" r="46" stroke="#1e4490" stroke-width="14" opacity="0.38"/>
+        </svg>
+      </div>
+      <div class="kapsayici destek-izgara">
+        <div class="destek-sol">
+          <h2 class="destek-baslik">Resmi destek ve detaylı bilgi için</h2>
+          <p class="destek-aciklama">Sony Playstation sitesini ziyaret edin.</p>
+          <a href="https://www.playstation.com/tr-tr/" target="_blank" rel="noopener noreferrer" class="btn-hap btn-beyaz">
+            Siteyi ziyaret et
+          </a>
+        </div>
+        <div class="destek-sag">
+          <a href="https://store.playstation.com/tr-tr/" target="_blank" rel="noopener noreferrer" class="destek-satir">
+            <div>
+              <h3>- Mağaza</h3>
+              <p>En yeni oyun fırsatlarını keşfetmek için mağazayı ziyaret edin.</p>
+            </div>
+            <span class="destek-ok" aria-hidden="true">&rarr;</span>
+          </a>
+          <a href="https://www.playstation.com/tr-tr/ps-plus/" target="_blank" rel="noopener noreferrer" class="destek-satir">
+            <div>
+              <h3>- Playstation Plus</h3>
+              <p>Playstation Plus ile çevrimiçi oyun ve aylık oyunları keşfedin.</p>
+            </div>
+            <span class="destek-ok" aria-hidden="true">&rarr;</span>
+          </a>
+          <a href="https://www.playstation.com/tr-tr/games/" target="_blank" rel="noopener noreferrer" class="destek-satir">
+            <div>
+              <h3>- Oyunlar</h3>
+              <p>Bağımsız Playstation oyunlarından büyük yapımlara oyun dünyasını keşfedin.</p>
+            </div>
+            <span class="destek-ok" aria-hidden="true">&rarr;</span>
+          </a>
+          <a href="https://www.playstation.com/tr-tr/corporate/playstation-studios/" target="_blank" rel="noopener noreferrer" class="destek-satir">
+            <div>
+              <h3>- Playstation Studios</h3>
+              <p>Dünyanın en iyi oyun geliştirici ekiplerinin imza yapımlarını keşfedin.</p>
+            </div>
+            <span class="destek-ok" aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="alt-footer">
+    <div class="kapsayici footer-izgara">
+      <div class="footer-marka">
+        <h3>PS ARCHIVE</h3>
+        <p>
+          © 2026 PS ARCHIVE — Sony veya PlayStation ile resmi bir bağı yoktur.
+          Tüm marka ve ürün adları ilgili hak sahiplerine aittir. Bu site eğitim
+          amaçlı hazırlanmış bilgilendirme projesidir.
+        </p>
+      </div>
+
+      <div class="footer-sutun">
+        <span class="footer-baslik">ANASAYFA</span>
+        <ul class="footer-link-listesi">
+          <li class="acilir-kutu footer-acilir">
+            <button type="button" class="footer-link acilir-tetik" aria-expanded="false" aria-controls="alt-liste-konsollar">
+              Konsollar
+            </button>
+            <ul class="acilir-liste yukari-acilir" id="alt-liste-konsollar" role="menu">
+              <li><a href="playstation-1/playstation-1.html">Playstation 1</a></li>
+              <li><a href="playstation-2/playstation-2.html">Playstation 2</a></li>
+              <li><a href="playstation-3/playstation-3.html">Playstation 3</a></li>
+              <li><a href="#kasa-arama-alani" data-secim="Playstation 4">Playstation 4</a></li>
+              <li><a href="#kasa-arama-alani" data-secim="Playstation 5">Playstation 5</a></li>
+            </ul>
+          </li>
+
+          <li class="acilir-kutu footer-acilir">
+            <button type="button" class="footer-link acilir-tetik" aria-expanded="false" aria-controls="alt-liste-el">
+              El Konsolları
+            </button>
+            <ul class="acilir-liste yukari-acilir" id="alt-liste-el" role="menu">
+              <li><a href="#kasa-arama-alani" data-secim="PS Vita">PS Vita</a></li>
+              <li><a href="#kasa-arama-alani" data-secim="PSP">PSP</a></li>
+              <li><a href="#kasa-arama-alani" data-secim="Playstation Portable">Playstation Portable</a></li>
+            </ul>
+          </li>
+
+          <li class="acilir-kutu footer-acilir">
+            <button type="button" class="footer-link acilir-tetik" aria-expanded="false" aria-controls="alt-liste-aksesuar">
+              Aksesuarlar
+            </button>
+            <ul class="acilir-liste yukari-acilir" id="alt-liste-aksesuar" role="menu">
+              <li><a href="#kasa-arama-alani" data-secim="Playstation Kontrolcüleri">Playstation Kontrolcüleri</a></li>
+              <li><a href="#kasa-arama-alani" data-secim="PS VR">PS VR</a></li>
+              <li><a href="#kasa-arama-alani" data-secim="Ses">Ses</a></li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+      <div class="footer-sutun">
+        <span class="footer-baslik">DESTEK</span>
+        <ul class="footer-link-listesi">
+          <li><a href="#destek" class="footer-link">Sorun Giderme</a></li>
+        </ul>
+      </div>
+      <div class="footer-sutun">
+        <span class="footer-baslik">SİTE</span>
+        <ul class="footer-link-listesi">
+          <li><a href="#nesiller" class="footer-link">Hakkında</a></li>
+          <li><a href="#destek" class="footer-link">İletişim</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+  <div class="modal-perde gizli" id="modal-kasa-sec" role="dialog" aria-modal="true" aria-labelledby="modal-kasa-sec-baslik">
+    <div class="modal-kutu kasa-secim-kutu">
+      <div class="modal-ust">
+        <h2 id="modal-kasa-sec-baslik">Kasa kodunu seç</h2>
+        <button type="button" class="modal-kapat" data-kapat aria-label="Pencereyi kapat">&times;</button>
+      </div>
+      <div class="modal-govde kasa-secim-govde">
+        <p class="kasa-secim-durum" id="kasa-secim-durum" aria-live="polite">Henüz kasa kodu seçilmedi.</p>
+        <div class="kasa-secim-gruplar">
+          <section class="kasa-secim-grup" data-nesil="PS1 (PlayStation 1)">
+            <h3>PS1 <span>(PlayStation 1)</span></h3>
+            <ul class="kasa-kod-listesi">
+              <li><button type="button" class="kasa-kod-sec" data-kasa-kodu="SCPH-1002" aria-pressed="false">SCPH-1002</button></li>
+              <li><button type="button" class="kasa-kod-sec" data-kasa-kodu="SCPH-5502" aria-pressed="false">SCPH-5502</button></li>
+              <li><button type="button" class="kasa-kod-sec" data-kasa-kodu="SCPH-7002" aria-pressed="false">SCPH-7002</button></li>
+              <li><button type="button" class="kasa-kod-sec" data-kasa-kodu="SCPH-7502" aria-pressed="false">SCPH-7502</button></li>
+              <li><button type="button" class="kasa-kod-sec" data-kasa-kodu="SCPH-9002" aria-pressed="false">SCPH-9002</button></li>
+              <li><button type="button" class="kasa-kod-sec" data-kasa-kodu="SCPH-102" aria-pressed="false">SCPH-102</button></li>
+            </ul>
+          </section>
+          <section class="kasa-secim-grup" data-nesil="PS2 (PlayStation 2)">
+            <h3>PS2 <span>(PlayStation 2)</span></h3>
+            <ul class="kasa-kod-listesi">
+              <li><button type="button" class="kasa-kod-sec" data-kasa-kodu="SCPH-30004" aria-pressed="false">SCPH-30004</button></li>
+              <li><button type="button" class="kasa-kod-sec" data-kasa-kodu="SCPH-35004" aria-pressed="false">SCPH-35004</button></li>
+              <li><button type="button" class="kasa-kod-sec" data-kasa-kodu="SCPH-39004" aria-pressed="false">SCPH-39004</button></li>
+              <li><button type="button" class="kasa-kod-sec" data-kasa-kodu="SCPH-50004" aria-pressed="false">SCPH-50004</button></li>
+              <li><button type="button" class="kasa-kod-sec" data-kasa-kodu="SCPH-70004" aria-pressed="false">SCPH-70004</button></li>
+              <li><button type="button" class="kasa-kod-sec" data-kasa-kodu="SCPH-75004" aria-pressed="false">SCPH-75004</button></li>
+              <li><button type="button" class="kasa-kod-sec" data-kasa-kodu="SCPH-77004" aria-pressed="false">SCPH-77004</button></li>
+              <li><button type="button" class="kasa-kod-sec" data-kasa-kodu="SCPH-79004" aria-pressed="false">SCPH-79004</button></li>
+              <li><button type="button" class="kasa-kod-sec" data-kasa-kodu="SCPH-90004" aria-pressed="false">SCPH-90004</button></li>
+            </ul>
+          </section>
+          <section class="kasa-secim-grup" data-nesil="PS3 (PlayStation 3)">
+            <h3>PS3 <span>(PlayStation 3)</span></h3>
+            <ul class="kasa-kod-listesi">
+              <li><button type="button" class="kasa-kod-sec" data-kasa-kodu="CECHC04" aria-pressed="false">CECHC04</button></li>
+              <li><button type="button" class="kasa-kod-sec" data-kasa-kodu="CECHG04" aria-pressed="false">CECHG04</button></li>
+              <li><button type="button" class="kasa-kod-sec" data-kasa-kodu="CECHH04" aria-pressed="false">CECHH04</button></li>
+              <li><button type="button" class="kasa-kod-sec" data-kasa-kodu="CECHJ04" aria-pressed="false">CECHJ04</button></li>
+              <li><button type="button" class="kasa-kod-sec" data-kasa-kodu="CECHK04" aria-pressed="false">CECHK04</button></li>
+              <li><button type="button" class="kasa-kod-sec" data-kasa-kodu="CECHL04" aria-pressed="false">CECHL04</button></li>
+              <li><button type="button" class="kasa-kod-sec" data-kasa-kodu="CECHM04" aria-pressed="false">CECHM04</button></li>
+              <li><button type="button" class="kasa-kod-sec" data-kasa-kodu="CECHP04" aria-pressed="false">CECHP04</button></li>
+              <li><button type="button" class="kasa-kod-sec" data-kasa-kodu="CECHQ04" aria-pressed="false">CECHQ04</button></li>
+              <li><button type="button" class="kasa-kod-sec" data-kasa-kodu="CECH-2004" aria-pressed="false">CECH-2004</button></li>
+              <li><button type="button" class="kasa-kod-sec" data-kasa-kodu="CECH-2104" aria-pressed="false">CECH-2104</button></li>
+              <li><button type="button" class="kasa-kod-sec" data-kasa-kodu="CECH-2504" aria-pressed="false">CECH-2504</button></li>
+              <li><button type="button" class="kasa-kod-sec" data-kasa-kodu="CECH-3004" aria-pressed="false">CECH-3004</button></li>
+              <li><button type="button" class="kasa-kod-sec" data-kasa-kodu="CECH-4004" aria-pressed="false">CECH-4004</button></li>
+              <li><button type="button" class="kasa-kod-sec" data-kasa-kodu="CECH-4204" aria-pressed="false">CECH-4204</button></li>
+              <li><button type="button" class="kasa-kod-sec" data-kasa-kodu="CECH-4304" aria-pressed="false">CECH-4304</button></li>
+            </ul>
+          </section>
+          <section class="kasa-secim-grup" data-nesil="PS4 (PlayStation 4)">
+            <h3>PS4 <span>(PlayStation 4)</span></h3>
+            <ul class="kasa-kod-listesi">
+              <li><button type="button" class="kasa-kod-sec" data-kasa-kodu="CUH-1004" aria-pressed="false">CUH-1004</button></li>
+              <li><button type="button" class="kasa-kod-sec" data-kasa-kodu="CUH-1116" aria-pressed="false">CUH-1116</button></li>
+              <li><button type="button" class="kasa-kod-sec" data-kasa-kodu="CUH-1216" aria-pressed="false">CUH-1216</button></li>
+              <li><button type="button" class="kasa-kod-sec" data-kasa-kodu="CUH-2016" aria-pressed="false">CUH-2016</button></li>
+              <li><button type="button" class="kasa-kod-sec" data-kasa-kodu="CUH-2116" aria-pressed="false">CUH-2116</button></li>
+              <li><button type="button" class="kasa-kod-sec" data-kasa-kodu="CUH-2216" aria-pressed="false">CUH-2216</button></li>
+              <li><button type="button" class="kasa-kod-sec" data-kasa-kodu="CUH-7016" aria-pressed="false">CUH-7016</button></li>
+              <li><button type="button" class="kasa-kod-sec" data-kasa-kodu="CUH-7116" aria-pressed="false">CUH-7116</button></li>
+              <li><button type="button" class="kasa-kod-sec" data-kasa-kodu="CUH-7216" aria-pressed="false">CUH-7216</button></li>
+            </ul>
+          </section>
+          <section class="kasa-secim-grup" data-nesil="PS5 (PlayStation 5)">
+            <h3>PS5 <span>(PlayStation 5)</span></h3>
+            <ul class="kasa-kod-listesi">
+              <li><button type="button" class="kasa-kod-sec" data-kasa-kodu="CFI-1016" aria-pressed="false">CFI-1016</button></li>
+              <li><button type="button" class="kasa-kod-sec" data-kasa-kodu="CFI-1116" aria-pressed="false">CFI-1116</button></li>
+              <li><button type="button" class="kasa-kod-sec" data-kasa-kodu="CFI-1216" aria-pressed="false">CFI-1216</button></li>
+              <li><button type="button" class="kasa-kod-sec" data-kasa-kodu="CFI-2016" aria-pressed="false">CFI-2016</button></li>
+              <li><button type="button" class="kasa-kod-sec" data-kasa-kodu="CFI-2116" aria-pressed="false">CFI-2116</button></li>
+              <li><button type="button" class="kasa-kod-sec" data-kasa-kodu="CFI-7016" aria-pressed="false">CFI-7016</button></li>
+              <li><button type="button" class="kasa-kod-sec" data-kasa-kodu="CFI-7116" aria-pressed="false">CFI-7116</button></li>
+            </ul>
+          </section>
+        </div>
+        <p class="kasa-secim-notu">Not: PS3'ün CECHA, CECHB ve CECHE modelleri yalnızca Amerika/Asya için üretildiğinden; PS1 ve PS2'nin ilk sürümleri Japonya'ya özel olduğundan PAL/Türkiye listesinde yer almaz.</p>
+      </div>
+    </div>
+  </div>
+  <div class="modal-perde gizli" id="modal-kasa-nerede" role="dialog" aria-modal="true" aria-labelledby="modal-kasa-baslik">
+    <div class="modal-kutu">
+      <div class="modal-ust">
+        <h2 id="modal-kasa-baslik">Kasa kodum nerede ?</h2>
+        <button type="button" class="modal-kapat" data-kapat aria-label="Pencereyi kapat">&times;</button>
+      </div>
+      <div class="modal-govde">
+        <p>Oyun konsolunuzun arkasını ya da altını çevirin. Konsolunuzun modeline göre barkodda yazılı olan kodu okuyun.</p>
+        <p>Playstation 1 = SCPH-XXXX</p>
+        <p>Playstation 2 = SCPH-XXXX</p>
+        <p>Playstation 3 = CECH-XXXX</p>
+        <p>Playstation 4 = CUH-XXXX</p>
+        <p>Playstation 5 = CFI-XXXX</p>
+      </div>
+    </div>
+  </div>
+  <div class="modal-perde gizli" id="modal-hikaye" role="dialog" aria-modal="true" aria-labelledby="modal-hikaye-baslik">
+    <div class="modal-kutu hikaye-modal-kutu">
+      <div class="modal-ust">
+        <h2 id="modal-hikaye-baslik">PlayStation Hikayesi</h2>
+        <button type="button" class="modal-kapat" data-kapat aria-label="Pencereyi kapat">&times;</button>
+      </div>
+      <div class="modal-govde hikaye-modal-govde">
+        <section class="hikaye-bolum">
+          <h3>Doğuş: İhanetten Doğan Proje (Sony–Nintendo Kırılması)</h3>
+          <p class="hikaye-tarih">1988–1993</p>
+          <p><strong>Her şey bir babanın merakıyla başladı.</strong> Sony mühendisi <strong>Ken Kutaragi</strong>, kızının Nintendo oynadığını görüp ses çipinin kalitesizliğini fark edince, yönetimden gizlice Super Nintendo için efsanevi <strong>SPC700</strong> ses çipini tasarladı. Sony üst yönetiminin çoğu “oyun oyuncaktır, markamızı ucuzlatır” derken başkan <strong>Norio Ohga</strong> Kutaragi’ye sahip çıktı ve Nintendo’yla CD tabanlı ortak konsol (<strong>Play Station / SNES-CD</strong>) anlaşması yapıldı.</p>
+          <p>Ancak <strong>Haziran 1991 CES</strong> fuarında Sony projeyi gururla tanıttıktan tam bir gün sonra, Nintendo lisans gelirlerinin kontrolünün Sony’de kalmasından rahatsız olup gizlice <strong>Philips</strong> ile anlaştığını duyurdu. Öfkeden deliye dönen Ohga, Kutaragi’ye “Kendi konsolumuzu yapacağız” emrini verdi. Bu arada Sony bir ara Sega’nın kapısını da çaldı ama Sega yönetimi “Sony donanım bilmez” diyerek reddetti. 1993’te <strong>Sony Computer Entertainment (SCE)</strong> kuruldu.</p>
+        </section>
+
+        <section class="hikaye-bolum">
+          <h3>PlayStation 1: Kuralları Baştan Yazmak</h3>
+          <p class="hikaye-tarih">Aralık 1994 – 1999</p>
+          <p><strong>3 Aralık 1994’te</strong> Japonya’da, <strong>Eylül 1995’te</strong> Batı’da çıktı. Oyun tarihinin en ikonik pazarlama anı <strong>E3 1995</strong>’te yaşandı: Sega, rakip Saturn’ü erken çıkarıp 399 dolardan satınca Sony Amerika yöneticisi <strong>Steve Race</strong> sahneye çıkıp sadece <strong>“299”</strong> dedi ve indi. Salon yıkıldı.</p>
+          <ul class="hikaye-maddeler">
+            <li><strong>Neden kazandı?</strong> Kartuş yerine <strong>CD-ROM</strong> seçerek üretim maliyetini yerle bir etti ve 650 MB’lık alanla 3D oyunlara, sinematik ara sahnelere (FMV) ve CD kalitesinde müziklere kapı açtı. Geliştirici dostu kütüphaneleri sayesinde yıllardır Nintendo’ya bağlı <strong>Squaresoft</strong> gibi devleri (<em>Final Fantasy VII</em>) yanına çekti. Oyunu “çocuk işi”nden çıkarıp genç yetişkinlere, müzik ve gece kulübü kültürüne pazarladı.</li>
+            <li><strong>Ne eksikti?</strong> İlk kol analogsuzdu. Donanımda perspektif düzeltmeli doku eşleme olmadığı için PS1’in meşhur “titreyen poligonları” oluştu. Kolay kırılan CD yapısı (modchip korsanlığı) Türkiye gibi pazarlarda konsolu uçursa da yazılım gelirini kemirdi.</li>
+            <li><strong>Etkisi:</strong> <strong>102 milyonun üzerinde</strong> satışla 100 milyon barajını aşan ilk ev konsolu oldu ve Sony’yi dev bir oyun markasına çevirdi. 2000’de küçültülmüş <strong>PSone</strong> revizyonu geldi.</li>
+          </ul>
+        </section>
+
+        <section class="hikaye-bolum">
+          <h3>PlayStation 2: Tahtın Mutlak Sahibi</h3>
+          <p class="hikaye-tarih">Mart 2000 – 2006</p>
+          <p><strong>4 Mart 2000’de</strong> Japonya’da, aynı yıl sonbaharda 299 dolarla Batı’da çıktı. Sega Dreamcast’i yarışın başında silen, Nintendo GameCube ve yeni gelen Microsoft Xbox’a nefes aldırmayan tarihi bir hakimiyet kurdu.</p>
+          <ul class="hikaye-maddeler">
+            <li><strong>Dahi hamleler:</strong> Konsola dahili <strong>DVD oynatıcı</strong> koyması kırılma noktasıydı; o yıl tek başına bir DVD oynatıcı zaten konsolla benzer fiyattaydı. Bu sayede PS2 sadece oyuncuların değil, ailelerin oturma odasına girdi. Ayrıca tam <strong>PS1 geriye dönük uyumluluğu</strong>, 100 milyonluk mevcut kullanıcıyı sıfır sürtünmeyle yeni nesle taşıdı. Üstüne <em>GTA III / Vice City / San Andreas</em>, <em>God of War</em>, <em>Metal Gear Solid 2–3</em>, <em>Final Fantasy X</em> ve <em>Gran Turismo</em> gibi zamansız kütüphane eklendi.</li>
+            <li><strong>Zaafları:</strong> Kutaragi’nin özel <strong>Emotion Engine</strong> mimarisi erken dönemde programlaması zor bir canavardı ve sadece 4 MB gömülü bellek barındırıyordu. Ayrıca rakipler 4 kol portu verirken PS2 inatla 2 portla çıktı (Multitap sattırmak için).</li>
+            <li><strong>Etkisi:</strong> Zaman içinde Sony’nin <strong>160 milyonun üzerinde</strong> satışla resmi olarak onayladığı, tüm zamanların en çok satan ev konsolu oldu. 2004’teki <strong>PS2 Slim</strong> ömrünü yıllarca uzattı.</li>
+          </ul>
+        </section>
+
+        <section class="hikaye-bolum">
+          <h3>PSP (PlayStation Portable): Cebinizdeki 21. Yüzyıl Walkman’i</h3>
+          <p class="hikaye-tarih">Aralık 2004 – 2010</p>
+          <p>Nintendo’nun yıllardır tekel olduğu el konsolu pazarına <strong>12 Aralık 2004’te</strong> Japonya’da, <strong>2005’te</strong> Batı’da ilk gerçek dev rakip olarak indi. Geniş 4.3 inç ekranı, film/müzik oynatma gücü ve <em>God of War</em>, <em>GTA Stories</em>, özellikle Japonya’da kültleşen <em>Monster Hunter</em> gibi konsol ölçeğinde oyunlarıyla büyüledi.</p>
+          <ul class="hikaye-maddeler">
+            <li><strong>Nerede hata yaptı?</strong> Kendi tescilli <strong>UMD</strong> optik disk formatı pil sömürüyordu, gürültülüydü ve film tarafında tutmadı. Pahalı <strong>Memory Stick Duo</strong> kartları ekstra yüktü. En büyük tasarım hatası ise <strong>tek analog çubuk</strong> olmasıydı (<em>Monster Hunter</em> oyuncuları kamera çevirmek için meşhur “pençe tutuşu”nu icat etmek zorunda kaldı!). 2009’daki <strong>PSP Go</strong> sadece dijital oyun fikriyle çağının ilerisindeydi ama UMD kütüphanesini dışladığı ve pahalı olduğu için tutmadı.</li>
+            <li><strong>Etkisi:</strong> Nintendo DS’in gerisinde kalsa da <strong>yaklaşık 80 milyon</strong> satışla Nintendo dışındaki en başarılı el konsolu olarak tarihe geçti.</li>
+          </ul>
+        </section>
+
+        <section class="hikaye-bolum">
+          <h3>PlayStation 3: Kibir, Çöküş ve Efsanevi Geri Dönüş</h3>
+          <p class="hikaye-tarih">Kasım 2006 – 2013</p>
+          <p><strong>Sony tarihinin en sert tokadı ve en öğretici dersi.</strong> PS2’nin mutlak zaferi Sony’de tehlikeli bir özgüven yarattı. <strong>Kasım 2006’da</strong> Kuzey Amerika’da 499$ (20 GB) ve <strong>599$ (60 GB)</strong> gibi dönemine göre korkunç fiyatlarla çıktı; rakip Xbox 360 bir yıl öndeydi ve çok daha ucuzdu. Kutaragi’nin daha önce söylediği “İnsanlar PS3 alabilmek için daha çok saat çalışacak” mealindeki sözler hafızalara kazındı.</p>
+          <ul class="hikaye-maddeler">
+            <li><strong>Üst üste gelen hatalar:</strong> Sony, HD-DVD’ye karşı <strong>Blu-ray format savaşını</strong> kazanmak için PS3’ü Truva Atı olarak kullandı. Bu savaş kazanıldı ama üretim maliyetleri fırladı; Sony her konsoldan başlangıçta yüzlerce dolar zarar ederek PS2’nin tüm kârını eritti. IBM’le geliştirilen <strong>Cell işlemci</strong> teoride çok güçlü, pratikte oyun geliştiricileri için kâbustu; çoklu platform oyunları çoğu zaman Xbox 360’ta daha iyi çalıştı. Erken modellerde ısınma/lehim arızası (<strong>YLOD</strong>), titreşimsiz <strong>Sixaxis</strong> krizi ve <strong>2011 PSN siber saldırısı</strong> (yaklaşık 77 milyon hesap sızdı, ağ 23 gün civarı kapalı kaldı) güveni sarstı. Ayrıca maliyet kısmak adına PS2 geriye dönük uyumluluğu ve Linux desteği (OtherOS) sonradan kaldırıldı.</li>
+            <li><strong>Nasıl kurtuldu?</strong> 2007’de Kutaragi ayrıldı; <strong>Kaz Hirai</strong> ve ekibi daha mütevazı, oyuncu dostu bir çizgiye döndü. <strong>2009 PS3 Slim</strong> fiyatı <strong>299 dolara</strong> çekti. Xbox Live ücretliyken online oyunun ücretsiz olması, 2010’da aylık ücretsiz oyun veren <strong>PlayStation Plus</strong>’ın doğuşu ve Naughty Dog’un (<em>Uncharted</em>, <em>The Last of Us</em>) liderliğindeki birinci parti stüdyolar konsolu dipten zirveye taşıdı.</li>
+            <li><strong>Etkisi:</strong> Kâbus gibi başlangıçtan sonra <strong>87 milyonun üzerinde</strong> satışla neslin sonunda Xbox 360’ı kıl payı geçti ama Sony’ye bu travma çok pahalıya mal oldu.</li>
+          </ul>
+        </section>
+
+        <section class="hikaye-bolum">
+          <h3>PS Vita: Doğru Donanım, Yanlış Zaman ve Yanlış Strateji</h3>
+          <p class="hikaye-tarih">Aralık 2011 – 2014</p>
+          <p><strong>Aralık 2011’de</strong> Japonya’da, <strong>Şubat 2012’de</strong> dünyada çıkan PS Vita (ilk PCH-1000 sürümünde OLED ekran, çift analog çubuk, ön ve arka dokunmatik yüzey) mühendislik açısından adeta bir mücevherdi.</p>
+          <ul class="hikaye-maddeler">
+            <li><strong>Neden battı?</strong> Sony kendi ayağına sıktı: <strong>fahiş fiyatlı tescilli hafıza kartları</strong> zorunlu tutuldu (konsolun üstüne ciddi gizli maliyet ekledi). Tam o yıllarda <strong>akıllı telefonlar</strong> ve 1 dolarlık/ücretsiz mobil oyunlar gündelik oyuncu kitlesini süpürdü. Satışlar yavaşlayınca Sony kendi konsolundan elini çabuk çekip tüm bütçesini PS4’e kaydırdı. Arka dokunmatik panel ve 3G sürümü gereksiz maliyet yarattı.</li>
+            <li><strong>Etkisi:</strong> Sony resmi satış rakamını açıklamayı bıraktı (tahminler 10–16 milyon civarı). Şirket özel el konsolu pazarından uzun yıllar çekildi; ancak Vita, bağımsız (indie) oyun kültürü ve Remote Play vizyonuyla sevilen bir kült cihaz oldu.</li>
+          </ul>
+        </section>
+
+        <section class="hikaye-bolum">
+          <h3>PlayStation 4: “Oyuncular İçin” ve Kusursuz Ders Çıkarma</h3>
+          <p class="hikaye-tarih">Kasım 2013 – 2019</p>
+          <p>PS3 travmasından çıkarılan her dersin tek bir makinede vücut bulmuş hali. Mimari lideri <strong>Mark Cerny</strong>, egzotik Cell kâbusunu çöpe atıp PC’ye çok yakın <strong>AMD x86-64</strong> mimarisini seçti ve son dakikada birleşik belleği <strong>8 GB GDDR5</strong>’e çıkardı. Geliştiriciler Sony’ye tekrar âşık oldu.</p>
+          <ul class="hikaye-maddeler">
+            <li><strong>E3 2013 Vuruşu:</strong> Microsoft’un Xbox One için zorunlu çevrimiçi bağlantı, ikinci el disk kısıtlaması (DRM), zorunlu Kinect ve <strong>499 dolar</strong> fiyat açıklaması tarihi bir fırsattı. Sony <strong>399 dolar</strong> dedi ve Shuhei Yoshida ile Adam Boyes’un tek bir disk uzatarak “PS4’te oyun böyle paylaşılır” dediği 22 saniyelik videoyla 8. nesli daha başlamadan kazandı.</li>
+            <li><strong>Güçlü yanları:</strong> “This is for the Players” mesajı, 2016’da ara nesil hamlesi olarak <strong>PS4 Pro</strong> ve uygun fiyatlı konsol sanal gerçeklik adımı <strong>PS VR</strong>, ayrıca <em>God of War (2018)</em>, <em>Horizon</em>, <em>Spider-Man</em>, <em>Bloodborne</em>, <em>Uncharted 4</em> ve <em>Ghost of Tsushima</em> ile sinematik tek oyunculu başyapıtların altın çağı.</li>
+            <li><strong>Eleştiriler:</strong> Xbox’ın yolundan gidip online oyunu <strong>PS Plus</strong> ücretli aboneliğine bağladı. <strong>Cross-play</strong> (çapraz oynanış) konusunda yıllarca direndi (2018’de tepkiler üzerine geri adım attı). Yoğun yükte “jet motoru” fan sesi çok eleştirildi ve Cell yüzünden PS3/PS2/PS1 diskleri çalıştırılamadı. Ayrıca 2016’da merkezin Kaliforniya’ya taşınmasıyla Batı stüdyoları ağırlık kazandı, Japonya etkisi zayıfladı.</li>
+            <li><strong>Etkisi:</strong> <strong>117 milyonun üzerinde</strong> satışla PlayStation’ı koca Sony Corporation’ın en kârlı lokomotif kolu yaptı.</li>
+          </ul>
+        </section>
+
+        <section class="hikaye-bolum">
+          <h3>PlayStation 5: SSD Devrimi, DualSense ve Pandemi Çıkışı</h3>
+          <p class="hikaye-tarih">Kasım 2020</p>
+          <p><strong>12 Kasım 2020’de</strong> ABD/Japonya gibi pazarlarda, <strong>19 Kasım 2020’de</strong> Avrupa ve Türkiye dahil dünyada <strong>499$ (Diskli)</strong> ve <strong>399$ (Dijital)</strong> etiketleriyle çıktı.</p>
+          <ul class="hikaye-maddeler">
+            <li><strong>Doğru kararlar:</strong> Mark Cerny bu kez ham güç yarışından çok <strong>yükleme sürelerini sıfırlayan özel NVMe SSD</strong> mimarisine oynadı. PS4’teki eksikten ders alınıp neredeyse tüm PS4 kütüphanesi için <strong>geriye dönük uyumluluk</strong> geldi. “Jet motoru” travması sonrası devasa soğutma bloğu ve sıvı metal kullanılarak çok sessiz bir konsol yapıldı. <strong>DualSense</strong> kontrolcüsüyle 23 yıllık DualShock devri kapanıp dokunsal devrim başlatıldı.</li>
+            <li><strong>2020 çıkışı sorunları:</strong> COVID-19 pandemisi, küresel <strong>çip krizi ve stokçular (scalpers)</strong> yüzünden konsolu bulmak aylarca imkansıza yakındı. Siyah-beyaz devasa tasarım çok tartışıldı. İlk partide erken <strong>stick drift (analog kayması)</strong> şikayetleri belirdi, genişletilebilir M.2 SSD yuvası çıkışta yazılımsal olarak kapalıydı ve dahili kullanılabilir alan (~667 GB) sınırlıydı.</li>
+          </ul>
+        </section>
+
+        <section class="hikaye-bolum">
+          <h3>Kolların Evrimi: Sadece Bir Kontrolcü Değil, Stratejik Silah</h3>
+          <p>Sony’nin çıkardığı kollar, bazen şirket tarihini doğrudan kurtaran bazen de yönetim kibrini ele veren birer ayna gibi oldu.</p>
+          <ul class="hikaye-maddeler">
+            <li><strong>Orijinal PlayStation Controller (1994):</strong> <strong>Teiyu Goto</strong> tasarımı. Üçgen (bakış açısı/kafa), kare (menü/belge), daire (onay) ve çarpı (ret — Japon geleneğinde) simgeleri ile iki yandan kavranan gövde ve 4 tetik tuşu (L1/L2, R1/R2), bugün tüm konsol kollarının genetik atasıdır.</li>
+            <li><strong>Dual Analog (1997) → DualShock (1997 sonu/1998):</strong> Nintendo 64’ün analog çubuk hamlesine çok hızlı bir cevaptı. Kısa ömürlü Dual Analog’un ardından gelen <strong>DualShock</strong>, iki kauçuk kaplı analog çubuk ve iki asimetrik titreşim motoruyla 3D oyun çağının evrensel standardı oldu.</li>
+            <li><strong>DualShock 2 (2000):</strong> Dıştan aynı görünse de yön ve aksiyon tuşları <strong>basınca duyarlı (analog)</strong> hale getirildi. <em>Metal Gear Solid 2–3</em> ve <em>Gran Turismo</em> gibi oyunlarda müthiş detay sundu ancak çoğu geliştirici bunu kullanmadı; basma kuvveti gerektirdiği için uzun seanslarda ergonomik olarak yorucu bulundu.</li>
+            <li><strong>Bumerang Konsepti → Sixaxis → DualShock 3 (2005–2008):</strong> Sony’nin en dağınık kol dönemi. E3 2005’te gösterilen gümüş “bumerang” konsepti alay konusu olunca çöpe atıldı. Immersion Corp. ile yaşanan <strong>titreşim patenti davası</strong> yüzünden PS3 çıkışında titreşimsiz <strong>Sixaxis</strong> verildi; Sony’nin “titreşim artık eski teknoloji” savunması hiç inandırıcı bulunmadı. Dava anlaşmayla bitince <strong>DualShock 3</strong> ile titreşim geri döndü.</li>
+            <li><strong>DualShock 4 (2013):</strong> DualShock tarihinin en büyük ergonomik sıçraması. İçbükey tetikler, çok daha iyi tutuş, 3.5 mm kulaklık girişi, hoparlör, dokunmatik yüzey ve sosyal medya/yayıncılık çağını yakalayan <strong>Share</strong> tuşu doğrudan PS4’ün modern imajını inşa etti. <em>Kusurları:</em> Işık çubuğu yüzünden kısa pil ömrü ve ilk serilerde çabuk aşınan analog kauçukları.</li>
+            <li><strong>DualSense (2020):</strong> 23 yıl sonra isim değişti çünkü teknoloji kökten değişti. <strong>Haptik geri bildirim</strong> (kum, yağmur, metal gibi yüzey dokularını hissettiren titreşim), <strong>uyarlanabilir tetikler</strong> (silah tetiği veya yay direnci) ve dahili mikrofonla rakiplerin bile şaşırdığı bir nesil atlama sağladı. Ücretsiz yüklü gelen <em>Astro’s Playroom</em>, bu kontrolcünün gücünü ilk dakikadan dünyaya kanıtladı ve PS5’i donanımdan çok <em>his</em> üzerinden sattı.</li>
+          </ul>
+        </section>
+
+        <section class="hikaye-bolum">
+          <h3>Büyük Bilanço: Sony Nerede Dahiydi, Nerede Hata Yaptı?</h3>
+          <p>Sony’nin 26 yıllık çizgisini tek cümlede özetlemek gerekirse: <strong>Dışarıya (oyunculara ve geliştiricilere) kulak verdiğinde yenilmez, kendi iç ekosistemine (format/hafıza kartı/kibir) kapandığında kırılgan oldu.</strong></p>
+          <h4>En Akıllı Hamleleri</h4>
+          <ul class="hikaye-maddeler">
+            <li><strong>Geliştiriciyi kazanmak:</strong> PS1’de CD-ROM + kolay araçlar, PS4 ve PS5’te AMD x86 mimarisi ve hızlı bellek/SSD ile geliştiricilerin işini kolaylaştırarak devasa kütüphane topladı.</li>
+            <li><strong>Oyun konsolunu medya Truva Atı yapmak:</strong> PS2’de DVD ve PS3’te Blu-ray hamlesi evlerin salonunu fethetti; ayrıca PS3’te çekilen acı pahasına Blu-ray format savaşını kazandırdı.</li>
+            <li><strong>Doğru zamanda doğru geri adım:</strong> PS3’ün ortasında kibri bırakıp fiyatta ve mesajda yumuşaması, PS4’te geriye dönük uyumluluk eksikliğini görüp PS5’te bunu çözmesi ve PS4’ün fan sesi sorununu sıvı metal + dev soğutmayla bitirmesi.</li>
+            <li><strong>Birinci parti stüdyo kimliği:</strong> Nintendo aile eğlencesine, Xbox çevrimiçi/servis ekosistemine yatırım yaparken Sony, ödüllü ve hikaye odaklı tek oyunculu sinematik başyapıtlar üreterek rakipsiz bir prestij kurdu.</li>
+          </ul>
+          <h4>En Ağır Hataları</h4>
+          <ul class="hikaye-maddeler">
+            <li><strong>Tescilli medya takıntısı:</strong> Walkman/Betamax döneminden kalma kapalı ekosistem alışkanlığı oyun tarafında da başını yaktı — PSP’de <strong>UMD ve Memory Stick</strong>, PS Vita’da <strong>fahiş fiyatlı özel hafıza kartları</strong> yüzünden el konsolu gücünü kendi eliyle baltaladı.</li>
+            <li><strong>PS3’teki kibir ve aşırı mühendislik:</strong> 599 dolarlık etiket, egzotik <strong>Cell</strong> mimarisi ve iletişim kazaları PS2’nin kârını süpürdü.</li>
+            <li><strong>Kriz ve güvenlik körlüğü:</strong> 2011 PSN siber saldırısında güvenlik açığı ve iletişim yavaşlığı markaya ciddi itibar kaybı yaşattı; PS4’te cross-play’e direnmek gereksiz tepki doğurdu.</li>
+            <li><strong>El konsolunda erken pes etme ve Japonya’nın gölgede kalması:</strong> Vita’ya akıllı telefon rekabetinde hızlı destek kesmesi ve 2016 sonrası ağırlığın ABD’ye kayması, yıllar sonra Nintendo Switch’in tek başına hükmedeceği dev bir boşluk bıraktı.</li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

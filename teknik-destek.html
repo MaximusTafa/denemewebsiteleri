@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="tr" data-tema="koyu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teknik Destek | PS ARCHIVE</title>
+  <meta name="description" content="PlayStation cihazınız için teknik destek talebi oluşturun.">
+  <script>
+    (function () {
+      const tema = sessionStorage.getItem("psArchiveTema");
+      if (tema === "acik" || tema === "koyu") {
+        document.documentElement.dataset.tema = tema;
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="teknik-destek.css">
+  <script src="script.js" defer></script>
+  <script src="teknik-destek.js" defer></script>
+</head>
+<body id="top">
+  <header class="ust-bar">
+    <div class="kapsayici ust-icerik">
+      <a href="index.html" class="marka-logo">PS ARCHIVE</a>
+      <nav class="ana-nav" aria-label="Ana menü">
+        <div class="acilir-kutu">
+          <button type="button" class="nav-link acilir-tetik" aria-expanded="false" aria-controls="destek-liste-konsollar">Konsollar</button>
+          <ul class="acilir-liste" id="destek-liste-konsollar" role="menu">
+            <li><a href="playstation-1/playstation-1.html">Playstation 1</a></li>
+            <li><a href="playstation-2/playstation-2.html">Playstation 2</a></li>
+            <li><a href="playstation-3/playstation-3.html">Playstation 3</a></li>
+            <li><a href="index.html#kasa-arama-alani">Playstation 4</a></li>
+            <li><a href="index.html#kasa-arama-alani">Playstation 5</a></li>
+          </ul>
+        </div>
+        <div class="acilir-kutu">
+          <button type="button" class="nav-link acilir-tetik" aria-expanded="false" aria-controls="destek-liste-el">El Konsolları</button>
+          <ul class="acilir-liste" id="destek-liste-el" role="menu">
+            <li><a href="index.html#kasa-arama-alani">PS Vita</a></li>
+            <li><a href="index.html#kasa-arama-alani">PSP</a></li>
+            <li><a href="index.html#kasa-arama-alani">Playstation Portable</a></li>
+          </ul>
+        </div>
+        <div class="acilir-kutu">
+          <button type="button" class="nav-link acilir-tetik" aria-expanded="false" aria-controls="destek-liste-aksesuar">Aksesuarlar</button>
+          <ul class="acilir-liste" id="destek-liste-aksesuar" role="menu">
+            <li><a href="index.html#kasa-arama-alani">Playstation Kontrolcüleri</a></li>
+            <li><a href="index.html#kasa-arama-alani">PS VR</a></li>
+            <li><a href="index.html#kasa-arama-alani">Ses</a></li>
+          </ul>
+        </div>
+      </nav>
+      <div class="ust-sag">
+        <a href="teknik-destek.html" class="teknik-destek-link" aria-current="page">TEKNİK DESTEK</a>
+        <button type="button" class="tema-toggle" id="tema-toggle" aria-label="Açık temaya geç" aria-pressed="false">
+          <span class="tema-toggle-ikon" id="tema-toggle-ikon" aria-hidden="true">☀</span>
+          <span class="tema-toggle-yazi" id="tema-toggle-yazi">Açık tema</span>
+        </button>
+        <button type="button" class="mobil-menu-btn" id="mobil-menu-btn" aria-expanded="false" aria-label="Menüyü aç">Menü</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="teknik-destek-sayfa">
+    <div class="kapsayici">
+      <section class="teknik-destek-karti" aria-labelledby="destek-baslik">
+        <a class="destek-geri-link" href="index.html">&larr; Ana sayfaya dön</a>
+        <h1 id="destek-baslik">Teknik Destek</h1>
+        <p class="destek-aciklama">Size yardımcı olabilmemiz için aşağıdaki formu doldurun.</p>
+
+        <form class="teknik-destek-form" id="teknik-destek-form">
+          <div class="teknik-destek-alanlari">
+            <div class="teknik-destek-alan">
+              <label for="destek-ad">İsim</label>
+              <input type="text" id="destek-ad" name="ad" autocomplete="given-name" required>
+            </div>
+            <div class="teknik-destek-alan">
+              <label for="destek-soyad">Soy isim</label>
+              <input type="text" id="destek-soyad" name="soyad" autocomplete="family-name" required>
+            </div>
+            <div class="teknik-destek-alan">
+              <label for="destek-telefon">Cep numarası</label>
+              <input type="tel" id="destek-telefon" name="telefon" autocomplete="tel" required>
+            </div>
+            <div class="teknik-destek-alan">
+              <label for="destek-eposta">E-posta adresi</label>
+              <input type="email" id="destek-eposta" name="eposta" autocomplete="email" required>
+            </div>
+            <div class="teknik-destek-alan teknik-destek-tam">
+              <label for="destek-kasa-kodu">Lütfen cihazınızın kasa kodunu seçin</label>
+              <select id="destek-kasa-kodu" name="kasa-kodu" required>
+                <option value="">Kasa kodunu seçin</option>
+                <optgroup label="PS1 (PlayStation 1)">
+                  <option>SCPH-1002</option>
+                  <option>SCPH-5502</option>
+                  <option>SCPH-7002</option>
+                  <option>SCPH-7502</option>
+                  <option>SCPH-9002</option>
+                  <option>SCPH-102</option>
+                </optgroup>
+                <optgroup label="PS2 (PlayStation 2)">
+                  <option>SCPH-30004</option>
+                  <option>SCPH-35004</option>
+                  <option>SCPH-39004</option>
+                  <option>SCPH-50004</option>
+                  <option>SCPH-70004</option>
+                  <option>SCPH-75004</option>
+                  <option>SCPH-77004</option>
+                  <option>SCPH-79004</option>
+                  <option>SCPH-90004</option>
+                </optgroup>
+                <optgroup label="PS3 (PlayStation 3)">
+                  <option>CECHC04</option>
+                  <option>CECHG04</option>
+                  <option>CECHH04</option>
+                  <option>CECHJ04</option>
+                  <option>CECHK04</option>
+                  <option>CECHL04</option>
+                  <option>CECHM04</option>
+                  <option>CECHP04</option>
+                  <option>CECHQ04</option>
+                  <option>CECH-2004</option>
+                  <option>CECH-2104</option>
+                  <option>CECH-2504</option>
+                  <option>CECH-3004</option>
+                  <option>CECH-4004</option>
+                  <option>CECH-4204</option>
+                  <option>CECH-4304</option>
+                </optgroup>
+                <optgroup label="PS4 (PlayStation 4)">
+                  <option>CUH-1004</option>
+                  <option>CUH-1116</option>
+                  <option>CUH-1216</option>
+                  <option>CUH-2016</option>
+                  <option>CUH-2116</option>
+                  <option>CUH-2216</option>
+                  <option>CUH-7016</option>
+                  <option>CUH-7116</option>
+                  <option>CUH-7216</option>
+                </optgroup>
+                <optgroup label="PS5 (PlayStation 5)">
+                  <option>CFI-1016</option>
+                  <option>CFI-1116</option>
+                  <option>CFI-1216</option>
+                  <option>CFI-2016</option>
+                  <option>CFI-2116</option>
+                  <option>CFI-7016</option>
+                  <option>CFI-7116</option>
+                </optgroup>
+              </select>
+            </div>
+            <div class="teknik-destek-alan teknik-destek-tam">
+              <label for="destek-sorun">Lütfen sorununuzu belirtiniz</label>
+              <textarea id="destek-sorun" name="sorun" rows="6" required></textarea>
+            </div>
+          </div>
+          <button type="submit" class="btn-hap btn-beyaz teknik-destek-gonder">Talep oluştur</button>
+          <p class="teknik-destek-bilgi">Bu web sitesi bir demo projesidir; form bilgileri gönderilmez veya kaydedilmez.</p>
+          <p class="teknik-destek-durum" id="teknik-destek-durum" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <footer class="alt-footer">
+    <div class="kapsayici footer-marka">
+      <h3>PS ARCHIVE</h3>
+      <p>© 2026 PS ARCHIVE — Sony veya PlayStation ile resmi bir bağı yoktur. Bu site eğitim amaçlı hazırlanmış bilgilendirme projesidir.</p>
+    </div>
+  </footer>
+</body>
+</html>
