@@ -15,6 +15,23 @@
   --kronik-vurgu: #d5dfef;
 }
 
+:root[data-tema="acik"] {
+  --lacivert-ust: #f5f8fd;
+  --mavi-ana: #e5efff;
+  --mavi-kart: #f1f6ff;
+  --mavi-kart-sinir: #bdcce2;
+  --mavi-buton: #075fbd;
+  --mavi-yil: #145ca8;
+  --koyu-lacivert: #f0f4fa;
+  --zemin-acik: #e6ecf3;
+  --beyaz: #ffffff;
+  --metin-ust: #24344b;
+  --metin-ust-alt: #46566e;
+  --kronik-baslik: #1d2939;
+  --kronik-metin: #46566e;
+  --kronik-vurgu: #1d2939;
+}
+
 *, *::before, *::after {
   box-sizing: border-box;
 }
@@ -48,9 +65,7 @@ button {
   padding: 0 40px;
 }
 
-/* =====================================================================
-   1. ÜST MENÜ (STICKY HEADER)
-   ===================================================================== */
+
 .ust-bar {
   position: sticky;
   top: 0;
@@ -206,9 +221,7 @@ button {
   color: var(--beyaz);
 }
 
-/* =====================================================================
-   2. ÜST BÖLÜM: 3 KONSOL + PLAYSTATION 3 + DONANIM MİMARİSİ — #012060
-   ===================================================================== */
+
 .ps3-ust-bolum {
   background-color: var(--mavi-ana);
   padding: 26px 0 34px 0;
@@ -219,7 +232,7 @@ button {
   flex-direction: column;
 }
 
-/* 3 konsol yan yana: Fat, Slim, Super Slim */
+
 .ps3-gorsel-satir {
   display: grid;
   grid-template-columns: 1fr 1.06fr 0.94fr;
@@ -276,7 +289,7 @@ button {
   display: flex;
 }
 
-/* Ortalanmış başlık */
+
 .ps3-ana-baslik {
   margin: 0 0 18px 0;
   text-align: center;
@@ -287,7 +300,7 @@ button {
   color: var(--beyaz);
 }
 
-/* Açıklama paragrafları (tam genişlik, madde işaretsiz) */
+
 .ps3-metin-alani {
   width: 100%;
 }
@@ -311,9 +324,7 @@ button {
   margin-bottom: 0;
 }
 
-/* =====================================================================
-   3. AÇIK RENKLİ ARA ŞERİT (#eef3f9)
-   ===================================================================== */
+
 .ara-bosluk {
   background-color: var(--zemin-acik);
   background-image: url("../banner.png");
@@ -322,10 +333,7 @@ button {
   min-height: 250px;
 }
 
-/* =====================================================================
-   4. ALT BÖLÜM: KRONİK SORUNLAR (TEK SÜTUN) — #0b1c3a
-   Görseldeki gibi soldan sağa tek geniş blok halinde akar.
-   ===================================================================== */
+
 .kronik-bolumu {
   background-color: var(--koyu-lacivert);
   padding: 28px 0 48px 0;
@@ -376,7 +384,7 @@ button {
   font-weight: 600;
 }
 
-/* a. ve b. harfli alt maddeler (YLOD altında) */
+
 .harfli-alt-liste {
   margin: 4px 0 2px 0;
   padding: 0 0 0 20px;
@@ -398,7 +406,7 @@ button {
   font-weight: 600;
 }
 
-/* GLOD / RSOD içi boş daireli alt liste */
+
 .alt-kronik-listesi {
   margin: 3px 0 2px 0;
   padding: 0 0 0 18px;
@@ -495,9 +503,7 @@ button {
   padding-left: 32px;
 }
 
-/* =====================================================================
-   5. RESPONSIVE (TABLET & MOBİL)
-   ===================================================================== */
+
 @media (max-width: 960px) {
   .kapsayici {
     padding: 0 28px;
@@ -619,6 +625,10 @@ button {
   }
 }
 
+:root[data-tema="acik"] body {
+  color: #1d2939;
+}
+
 :root[data-tema="acik"] .ust-bar {
   border-bottom-color: rgba(22, 40, 68, 0.14);
 }
@@ -656,8 +666,26 @@ button {
   color: var(--beyaz);
 }
 
+:root[data-tema="acik"] .ps3-ana-baslik,
 :root[data-tema="acik"] .footer-marka h3 {
   color: #1d2939;
+}
+
+:root[data-tema="acik"] .kronik-listesi > li::marker,
+:root[data-tema="acik"] .harfli-alt-liste li::marker,
+:root[data-tema="acik"] .alt-kronik-listesi li::marker {
+  color: #46566e;
+}
+
+:root[data-tema="acik"] .gorsel-yer-tutucu {
+  border-color: rgba(22, 40, 68, 0.35);
+  background-color: rgba(22, 40, 68, 0.04);
+  color: #46566e;
+}
+
+:root[data-tema="acik"] .gorsel-yer-tutucu code {
+  background-color: rgba(22, 40, 68, 0.08);
+  color: #24344b;
 }
 
 :root[data-tema="acik"] .footer-link {

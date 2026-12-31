@@ -102,6 +102,18 @@
   color: #1d2939;
 }
 
+:root[data-tema="acik"] .teknik-destek-karti h1,
+:root[data-tema="acik"] .destek-geri-link,
+:root[data-tema="acik"] .destek-geri-link:hover {
+  color: #1d2939;
+}
+
+:root[data-tema="acik"] .destek-aciklama,
+:root[data-tema="acik"] .teknik-destek-bilgi,
+:root[data-tema="acik"] .teknik-destek-durum {
+  color: #46566e;
+}
+
 :root[data-tema="acik"] .teknik-destek-alan input,
 :root[data-tema="acik"] .teknik-destek-alan select,
 :root[data-tema="acik"] .teknik-destek-alan textarea {

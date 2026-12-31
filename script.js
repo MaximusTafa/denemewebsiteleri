@@ -280,6 +280,10 @@ document.addEventListener("DOMContentLoaded", function () {
       window.location.href = "playstation-2/playstation-2.html";
     } else if (kasa.nesil.startsWith("PS3")) {
       window.location.href = "playstation-3/playstation-3.html";
+    } else if (kasa.nesil.startsWith("PS4")) {
+      window.location.href = "playstation-4/playstation-4.html";
+    } else if (kasa.nesil.startsWith("PS5")) {
+      window.location.href = "playstation-5/playstation-5.html";
     }
   }
 
@@ -287,6 +291,19 @@ document.addEventListener("DOMContentLoaded", function () {
     aramaInput.addEventListener("input", function () {
       kodlariFiltrele();
       kasaKodOnerileriniGuncelle();
+    });
+
+    aramaInput.addEventListener("keydown", function (event) {
+      if (event.key !== "Enter") return;
+
+      const aranan = aramaInput.value.trim().toLocaleLowerCase("tr");
+      const tamEslesenKasa = kasaKodlari.find(function (kasa) {
+        return kasa.kod.toLocaleLowerCase("tr") === aranan;
+      });
+      if (!tamEslesenKasa) return;
+
+      event.preventDefault();
+      kasaKoduSec(tamEslesenKasa.buton);
     });
   }
 

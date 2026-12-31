@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="tr" data-tema="koyu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Playstation 4 | PS ARCHIVE</title>
+  <meta name="description" content="PlayStation 4 (Fat, Slim, Pro) çıkış bilgisi, satış başarısı ve kronik sorunlar (fan sesi, BLOD, HDMI, Auto-Eject, HDD, DualShock 4) rehberi.">
+  <script>
+    (function () {
+      const tema = sessionStorage.getItem("psArchiveTema");
+      if (tema === "acik" || tema === "koyu") {
+        document.documentElement.dataset.tema = tema;
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="css/playstation-4.css">
+  <script src="js/playstation-4.js" defer></script>
+  <script src="../script.js" defer></script>
+</head>
+<body id="top">
+
+  
+  <header class="ust-bar">
+    <div class="kapsayici ust-icerik">
+      <a href="../index.html" class="marka-logo">PS ARCHIVE</a>
+
+      <nav class="ana-nav" aria-label="Ana menü">
+        
+        <div class="acilir-kutu">
+          <button type="button" class="nav-link acilir-tetik aktif-tetik" aria-expanded="false" aria-controls="ps4-liste-konsollar">
+            Konsollar
+          </button>
+          <ul class="acilir-liste" id="ps4-liste-konsollar" role="menu">
+            <li><a href="../playstation-1/playstation-1.html">Playstation 1</a></li>
+            <li><a href="../playstation-2/playstation-2.html">Playstation 2</a></li>
+            <li><a href="../playstation-3/playstation-3.html">Playstation 3</a></li>
+            <li><a href="playstation-4.html" class="aktif-oge" aria-current="page">Playstation 4</a></li>
+            <li><a href="../playstation-5/playstation-5.html">Playstation 5</a></li>
+          </ul>
+        </div>
+
+        
+        <div class="acilir-kutu">
+          <button type="button" class="nav-link acilir-tetik" aria-expanded="false" aria-controls="ps4-liste-el">
+            El Konsolları
+          </button>
+          <ul class="acilir-liste" id="ps4-liste-el" role="menu">
+            <li><a href="../hizmetler.html">PS Vita</a></li>
+            <li><a href="../hizmetler.html">PSP</a></li>
+            <li><a href="../hizmetler.html">Playstation Portable</a></li>
+          </ul>
+        </div>
+
+        
+        <div class="acilir-kutu">
+          <button type="button" class="nav-link acilir-tetik" aria-expanded="false" aria-controls="ps4-liste-aksesuar">
+            Aksesuarlar
+          </button>
+          <ul class="acilir-liste" id="ps4-liste-aksesuar" role="menu">
+            <li><a href="../hizmetler.html">Playstation Kontrolcüleri</a></li>
+            <li><a href="../hizmetler.html">PS VR</a></li>
+            <li><a href="../hizmetler.html">Ses</a></li>
+          </ul>
+        </div>
+      </nav>
+
+      <div class="ust-sag">
+        <a href="../teknik-destek.html" class="teknik-destek-link">TEKNİK DESTEK</a>
+        <button type="button" class="tema-toggle" id="tema-toggle" aria-label="Açık temaya geç" aria-pressed="false">
+          <span class="tema-toggle-ikon" id="tema-toggle-ikon" aria-hidden="true">☀</span>
+          <span class="tema-toggle-yazi" id="tema-toggle-yazi">Açık tema</span>
+        </button>
+        <button type="button" class="mobil-menu-btn" id="mobil-menu-btn" aria-expanded="false" aria-label="Menüyü aç">
+          Menü
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="ps4-ust-bolum" aria-labelledby="ps4-baslik">
+      <div class="kapsayici ps4-ust-izgara">
+        
+        <div class="ps4-ust-gorsel-alani">
+          <div class="konsol-gorsel-kutu ps4-gorsel-fat">
+            <img
+              src="images/ps4-fat.png"
+              alt="PlayStation 4 Fat dikey kasa ve DualShock 4 kontrolcü"
+              class="konsol-gorsel"
+            >
+            <div class="gorsel-yer-tutucu" aria-hidden="true">
+              <span>PS4 Fat görselini ekle:</span>
+              <code>images/ps4-fat.png</code>
+            </div>
+          </div>
+        </div>
+
+        
+        <div class="ps4-ust-metin-alani">
+          <h1 id="ps4-baslik" class="ps4-ana-baslik">Playstation 4</h1>
+          <p class="ps4-giris-metni">
+            Sony’nin Kasım 2013’te piyasaya sürdüğü PlayStation 4 (PS4), yalnızca sekizinci nesil oyun
+            konsollarının lideri olmakla kalmadı; oyun dünyasının iş yapış biçimini, geliştirici
+            alışkanlıklarını ve oyuncuların konsol beklentilerini kökten değiştiren bir kilometre taşına
+            dönüştü. Dünya genelinde 117 milyonu aşan satış rakamıyla tarihin en çok satan ev konsolları
+            arasına adını yazdıran PS4, çıkışından yıllar sonra bile geniş oyun kütüphanesi sayesinde hâlâ
+            en çok konuşulan ve tercih edilen cihazlardan biri.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    
+    <section class="ara-bosluk" aria-hidden="true"></section>
+
+    
+    <section class="kronik-bolumu" aria-labelledby="kronik-baslik-id">
+      <div class="kapsayici kronik-izgara">
+        
+        <div class="kronik-metin-sutun">
+          <h2 id="kronik-baslik-id" class="kronik-altbaslik">- Kronikleri -</h2>
+
+          <div class="kronik-madde">
+            <h3 class="kronik-madde-baslik">1. Aşırı Fan Sesi ("Uçak Motoru" Sendromu) ve Isınma</h3>
+            <p class="kronik-paragraf">
+              PS4 dendiğinde akla gelen ilk problem yüksek fan sesidir. Özellikle ilk nesil Fat (CUH-1000/1100) ve
+              erken Pro (CUH-7000) modellerinde yoğun grafikli oyunlarda konsolun sesi belirgin biçimde
+              yükselir. Bunun temel sebebi soğutucu blokta biriken tozlar, yıllar içinde kuruyup özelliğini yitiren
+              fabrika çıkışı termal macun ve VRAM belleklerin üzerindeki termal pedlerin yıpranmasıdır. Düzenli
+              iç temizlik ve kaliteli termal macun/ped yenilemesi sorunu büyük ölçüde çözer.
+            </p>
+          </div>
+
+          <div class="kronik-madde">
+            <h3 class="kronik-madde-baslik">2. Mavi Işık Ölümü (BLOD - Blue Light of Death)</h3>
+            <p class="kronik-paragraf">
+              Konsolun güç tuşuna basıldığında ışığın beyaza dönmeyip sürekli mavi yanıp sönmesi ve ekrana
+              görüntü gelmemesi durumudur. Güç kaynağı arızasından sabit disk bozulmasına, anakart
+              üzerindeki APU lehim çatlaklarından HDMI entegresine kadar farklı sebepleri olabilir. Donanım
+              kaynaklı olan vakalarda profesyonel servis müdahalesi gerekir.
+            </p>
+          </div>
+
+          <div class="kronik-madde">
+            <h3 class="kronik-madde-baslik">3. HDMI Port ve Görüntü Entegresi Arızaları</h3>
+            <p class="kronik-paragraf">
+              Cihazı sık sık taşıyan veya kabloyu sert takıp çıkaran kullanıcılarda sık görülür. Konsolun ışığı beyaz
+              yanmasına rağmen televizyonda "Sinyal Yok" uyarısı çıkıyorsa sorun genellikle eğilmiş/kırılmış
+              HDMI portu pinlerinde ya da anakarttaki HDMI kontrol entegresindedir.
+            </p>
+          </div>
+
+          <div class="kronik-madde">
+            <h3 class="kronik-madde-baslik">4. Kendi Kendine Disk Çıkarma (Auto-Eject) Sorunu</h3>
+            <p class="kronik-paragraf">
+              İlk nesil CUH-1000 ve CUH-1100 Fat modellerinde kullanılan dokunmatik (kapasitif) disk çıkarma
+              tuşu, statik elektrik veya alt kısımdaki kauçuk ayağın genleşip sensöre baskı yapması nedeniyle
+              oyun ortasında diski kendi kendine fırlatıp sürekli "bip" sesi çıkarabiliyordu. Sony, CUH-1200, Slim
+              ve Pro modellerinde fiziksel tuşa geçerek bu sorunu kökten çözdü.
+            </p>
+          </div>
+
+          <div class="kronik-madde">
+            <h3 class="kronik-madde-baslik">5. Sabit Disk (HDD) Yavaşlaması ve Arızaları</h3>
+            <p class="kronik-paragraf">
+              Tüm PS4 modelleri fabrika çıkışı mekanik 2.5 inç SATA HDD ile gelir. Yıllar içinde oluşan bad
+              sector’ler, elektrik kesintileri veya ani fişten çekmeler veri tabanı bozulmalarına, menü
+              donmalarına ve "Güvenli Mod" döngüsüne yol açabilir. Konsolun altındaki/arkasındaki kapaktan
+              disk kolayca çıkarılabildiği için SATA SSD yükseltmesi yapmak cihazın ömrünü ve yükleme hızlarını
+              ciddi şekilde iyileştirir.
+            </p>
+          </div>
+
+          <div class="kronik-madde kronik-son-madde">
+            <h3 class="kronik-madde-baslik">6. DualShock 4 Kontrolcü Kronikleri</h3>
+            <p class="kronik-paragraf kronik-liste-giris">
+              Konsolun kendisi kadar kolunda da bazı klasik yıpranmalar görülür:
+            </p>
+            <ul class="ds4-listesi">
+              <li>
+                <strong>Analog Kayması (Stick Drift):</strong> Yoğun kullanımda potansiyometrelerin aşınması sonucu
+                karakterin veya kameranın kendiliğinden hareket etmesi.
+              </li>
+              <li>
+                <strong>Kauçuk Soyulması:</strong> Özellikle erken üretim kollarda analog başlık kaplamalarının kısa sürede
+                yırtılıp dökülmesi.
+              </li>
+              <li>
+                <strong>R2 / L2 Tetik Yayı Kırılması:</strong> İlk seri kollarda tetik mekanizmasındaki ince yayın veya plastik
+                menteşenin kırılması.
+              </li>
+              <li>
+                <strong>Kısa Pil Ömrü ve Micro-USB Port Gevşemesi:</strong> Işık çubuğu ve dahili hoparlör nedeniyle pil ömrü
+                baştan beri sınırlıydı; yaşlandıkça şarj tutma süresi daha da kısalır ve Micro-USB girişi zamanla
+                temassızlık yapabilir.
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        
+        <aside class="kronik-gorsel-sutun" aria-label="PlayStation 4 Slim ve Pro görselleri">
+          <div class="konsol-gorsel-kutu ps4-gorsel-slim">
+            <img
+              src="images/ps4-slim.png"
+              alt="PlayStation 4 Slim yatay ince kasa ve DualShock 4 kontrolcü"
+              class="konsol-gorsel"
+            >
+            <div class="gorsel-yer-tutucu gorsel-yer-tutucu-koyu" aria-hidden="true">
+              <span>PS4 Slim görselini ekle:</span>
+              <code>images/ps4-slim.png</code>
+            </div>
+          </div>
+
+          <div class="konsol-gorsel-kutu ps4-gorsel-pro">
+            <img
+              src="images/ps4-pro.png"
+              alt="PlayStation 4 Pro dikey kasa ve DualShock 4 kontrolcü"
+              class="konsol-gorsel"
+            >
+            <div class="gorsel-yer-tutucu gorsel-yer-tutucu-koyu" aria-hidden="true">
+              <span>PS4 Pro görselini ekle:</span>
+              <code>images/ps4-pro.png</code>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="alt-footer">
+    <div class="kapsayici footer-izgara">
+      <div class="footer-marka">
+        <h3>PS ARCHIVE</h3>
+        <p>
+          © 2026 Sony Interactive Entertainment Europe Limited (SIEE)
+          Tüm içerik ilgili sahiplerinin ticari markaları ve/veya telif hakkı
+          materyalleridir. Tüm hakları saklıdır.
+        </p>
+      </div>
+
+      <div class="footer-sutun">
+        <span class="footer-baslik">ANASAYFA</span>
+        <ul class="footer-link-listesi">
+          <li class="acilir-kutu footer-acilir">
+            <button type="button" class="footer-link acilir-tetik" aria-expanded="false" aria-controls="ps4-alt-liste-konsollar">
+              Konsollar
+            </button>
+            <ul class="acilir-liste yukari-acilir" id="ps4-alt-liste-konsollar" role="menu">
+              <li><a href="../playstation-1/playstation-1.html">Playstation 1</a></li>
+              <li><a href="../playstation-2/playstation-2.html">Playstation 2</a></li>
+              <li><a href="../playstation-3/playstation-3.html">Playstation 3</a></li>
+              <li><a href="playstation-4.html" class="aktif-oge" aria-current="page">Playstation 4</a></li>
+              <li><a href="../playstation-5/playstation-5.html">Playstation 5</a></li>
+            </ul>
+          </li>
+          <li class="acilir-kutu footer-acilir">
+            <button type="button" class="footer-link acilir-tetik" aria-expanded="false" aria-controls="ps4-alt-liste-el">
+              El Konsolları
+            </button>
+            <ul class="acilir-liste yukari-acilir" id="ps4-alt-liste-el" role="menu">
+              <li><a href="../hizmetler.html">PS Vita</a></li>
+              <li><a href="../hizmetler.html">PSP</a></li>
+              <li><a href="../hizmetler.html">Playstation Portable</a></li>
+            </ul>
+          </li>
+          <li class="acilir-kutu footer-acilir">
+            <button type="button" class="footer-link acilir-tetik" aria-expanded="false" aria-controls="ps4-alt-liste-aksesuar">
+              Aksesuarlar
+            </button>
+            <ul class="acilir-liste yukari-acilir" id="ps4-alt-liste-aksesuar" role="menu">
+              <li><a href="../hizmetler.html">Playstation Kontrolcüleri</a></li>
+              <li><a href="../hizmetler.html">PS VR</a></li>
+              <li><a href="../hizmetler.html">Ses</a></li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+      <div class="footer-sutun">
+        <span class="footer-baslik">DESTEK</span>
+        <ul class="footer-link-listesi">
+          <li><a href="../teknik-destek.html" class="footer-link">Sorun Giderme</a></li>
+        </ul>
+      </div>
+      <div class="footer-sutun">
+        <span class="footer-baslik">SİTE</span>
+        <ul class="footer-link-listesi">
+          <li><a href="../index.html#nesiller" class="footer-link">Hakkında</a></li>
+          <li><a href="../index.html#destek" class="footer-link">İletişim</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
